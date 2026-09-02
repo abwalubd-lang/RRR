@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>لرفيف 🤍</title>
+<meta name="theme-color" content="#070A12">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     LOCK SCREEN
+     ============================================================ -->
+<div id="lock-screen">
+  <div class="lock-mark" aria-hidden="true">🌻</div>
+  <p class="lock-eyebrow">قبل ما تدخلين…</p>
+  <h1 class="lock-title">عندي لك شيء صغير</h1>
+  <p class="lock-question">وش فلم عبود المفضل؟</p>
+
+  <form class="lock-form" id="lock-form" autocomplete="off">
+    <label for="secret-input" class="sr-only">الرقم السري</label>
+    <input
+      id="secret-input"
+      type="text"
+      inputmode="text"
+      autocomplete="off"
+      autocapitalize="off"
+      autocorrect="off"
+      spellcheck="false"
+      placeholder="اكتبي الرقم السري"
+    >
+    <button type="submit" id="unlock-btn">افتحي الهدية</button>
+  </form>
+  <p class="lock-hint" id="lock-hint" aria-live="polite"></p>
+  <button type="button" id="guess-hint-btn" class="hidden">تبين تخمين ؟</button>
+  <p class="guess-hint-text" id="guess-hint-text" aria-live="polite"></p>
+</div>
+
+<!-- shared particle / glow layers -->
+<div class="petal-layer" id="petal-layer" aria-hidden="true"></div>
+<div class="glow-burst" id="glow-burst" aria-hidden="true"></div>
+
+<!-- ============================================================
+     MAIN SITE
+     ============================================================ -->
+<main id="site">
+
+  <!-- ---------- HERO ---------- -->
+  <section id="hero" class="section">
+    <span class="motif loop-anim" style="top:8%; inset-inline-start:6%;" aria-hidden="true">🌸</span>
+    <span class="motif loop-anim" style="bottom:10%; inset-inline-end:8%; animation-delay:1.5s;" aria-hidden="true">🌻</span>
+    <p class="hero-name reveal">رفيف</p>
+    <p class="hero-line reveal">اخيراً جاء اليوم الي تستحقين فيه كل الفخر</p>
+    <p class="hero-cheer reveal">مبروك تخرجك 🤍</p>
+    <p class="hero-sub-time reveal">٧:٠٠ صباحًا</p>
+  </section>
+
+  <!-- ---------- GRADUATION MESSAGE ---------- -->
+  <section class="section reveal-stagger">
+    <div class="msg-card reveal">
+      <p>12 سنة من التعب، والسهر، والأيام اللي ما كانت سهلة… وصلتي.</p>
+      <p>فخور فيك أكثر مما تتخيلين، وأكيد كل اللي حولك يحسّون نفس الشي.</p>
+      <p class="msg-fusha">وما أجمل البدايات حين تأتي بعد تعب طويل.</p>
+      <p>هذا مو نهاية شي… هذا بداية شي أجمل. واللي قدامك، بإذن الله، أحلى بكثير.</p>
+    </div>
+  </section>
+
+  <!-- ---------- POEM (quiet interlude) ---------- -->
+  <section class="section poem-section section-tight">
+    <span class="poem-mark reveal" aria-hidden="true">🌸</span>
+    <p class="poem-line reveal">إنْ كَانَ في الصِدَفْ أَزْمانٌ رائِعَه</p>
+    <p class="poem-line reveal">فَإِنَّكِ خَيْرُ مَا جَادَتْ بِهُ الصِدفْ</p>
+  </section>
+
+  <!-- ---------- 7:00 AM SIGNATURE SECTION ---------- -->
+  <section id="dawn" class="section">
+    <div class="dawn-sky reveal" aria-hidden="true">
+      <div class="dawn-cloud" style="width:70px; height:22px; top:26px; inset-inline-start:20px;"></div>
+      <div class="dawn-cloud" style="width:50px; height:16px; top:50px; inset-inline-end:30px;"></div>
+      <div class="dawn-sun loop-anim"></div>
+    </div>
+    <p class="dawn-clock reveal">7:00<span>AM</span></p>
+    <p class="dawn-copy reveal">
+      الساعة سبعة الصبح، عندك، مو مجرد وقت. فيها هدوء يشبهك، وضوء خفيف، وبداية يوم جديد.
+      واليوم صارت تعني لك شي زيادة: <strong>بداية مرحلة جديدة كاملة.</strong>
+    </p>
+  </section>
+
+  <!-- ---------- HER FAVORITES ---------- -->
+  <section class="section">
+    <h2 class="reveal" style="font-size:21px; margin:0 0 4px;">اخترت لك ذي الأشياء ( بدون غش طبعاً منك اخذتها 👀 )</h2>
+    <p class="reveal" style="color:var(--ink-soft); margin:0; font-size:14px;">اضغطي عليها 🤍</p>
+
+    <div class="fav-grid reveal-stagger" id="fav-grid">
+      <button class="fav-card reveal" type="button" data-fav data-tap="sun">
+        <span class="emoji" aria-hidden="true">🌻</span>
+        <span class="label">دوار الشمس</span>
+        <span class="fav-msg" aria-hidden="true"></span>
+      </button>
+      <button class="fav-card reveal" type="button" data-fav data-tap="rose">
+        <span class="emoji" aria-hidden="true">🌸</span>
+        <span class="label">الوردة الوردية</span>
+        <span class="fav-msg" aria-hidden="true"></span>
+      </button>
+      <button class="fav-card reveal" type="button" data-fav data-tap="cat">
+        <span class="emoji" aria-hidden="true">🐱</span>
+        <span class="label">قطة</span>
+        <span class="fav-msg" aria-hidden="true"></span>
+      </button>
+      <button class="fav-card reveal" type="button" data-fav data-tap="parrot">
+        <span class="emoji" aria-hidden="true">🦜</span>
+        <span class="label">كوكي</span>
+        <span class="fav-msg" aria-hidden="true"></span>
+      </button>
+      <button class="fav-card reveal" type="button" data-fav data-tap="dog">
+        <span class="emoji" aria-hidden="true">🐶</span>
+        <span class="label">كلب</span>
+        <span class="fav-msg" aria-hidden="true"></span>
+      </button>
+      <button class="fav-card reveal" type="button" data-fav data-tap="song">
+        <span class="emoji" aria-hidden="true">🎧</span>
+        <span class="label">Show Me Love</span>
+        <span class="fav-msg" aria-hidden="true"></span>
+      </button>
+      <button class="fav-card reveal" type="button" data-fav data-tap="drama">
+        <span class="emoji" aria-hidden="true">🎬</span>
+        <span class="label">أجواء كورية</span>
+        <span class="fav-msg" aria-hidden="true"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ---------- SHOW ME LOVE PLAYER ---------- -->
+  <section class="section" id="player-section">
+    <div class="player-card reveal" id="player-card">
+      <p class="player-song">أغنيتك</p>
+      <h3 class="player-title">Show Me Love</h3>
+      <div class="player-controls">
+        <button id="play-btn" type="button" aria-label="تشغيل الأغنية">
+          <span id="play-icon">▶</span>
+        </button>
+        <div class="player-bar">
+          <div class="player-bar-fill" id="player-fill"></div>
+        </div>
+        <div class="player-eq" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <p class="player-note" id="player-note">اضغطي تشغيل واستمعي وأنتِ تكملين رحلتك</p>
+    </div>
+
+    <div class="kdrama-strip reveal">
+      <span class="kdrama-mark" aria-hidden="true">🎬</span>
+      <p>وشوية من أجواء مسلسلك المفضل، هادية وبسيطة… بس بطريقتنا احنا.</p>
+    </div>
+
+    <!--
+      لإضافة مقطع المسلسل: حطي ملف الفيديو باسم drama.mp4 داخل مجلد assets
+      بنفس مكان index.html، والمشغل بالأسفل بيقرأه تلقائيًا.
+    -->
+    <div class="drama-video reveal" id="drama-section">
+      <div class="drama-frame">
+        <video id="drama-video" playsinline webkit-playsinline="true" preload="none" src="assets/drama.mp4"></video>
+        <button class="drama-play" id="drama-play-btn" type="button" aria-label="تشغيل مقطع المسلسل">
+          <span aria-hidden="true">▶</span>
+        </button>
+      </div>
+      <p class="drama-hint" id="drama-hint">اضغطي تشغيل</p>
+      <button class="resume-song-btn hidden" id="resume-song-btn" type="button">إعادة تشغيل الأغنية 🎵</button>
+    </div>
+
+    <!-- الأغنية مدمجة داخل الملف نفسه (Base64) عشان ما تنفصل عنه أبدًا -->
+    <audio id="song-audio" preload="none" src="assets/song.mp3"></audio>
+    <!-- MMMMM: تشغل فقط عند الضغط على زر "استلمي هديتك الان" -->
+    <audio id="gift-audio" preload="none" src="assets/gift-song.mp3"></audio>
+  </section>
+
+  <!-- ---------- PERSONAL MESSAGE ---------- -->
+  <section id="personal" class="section">
+    <span class="motif loop-anim" style="top:6%; inset-inline-end:4%;" aria-hidden="true">🐱</span>
+    <p class="personal-lead reveal">وبالمناسبة…</p>
+    <div class="personal-card reveal">
+      <p>أدري إني تأخرت عليك بالهدية…</p>
+      <p>بس صدقيني، كنت أبي أعطيك شي مختلف، شي يشبهك أكثر من مجرد كرت أو صندوق.</p>
+      <p>فسويت لك هالموقع، بكل تفصيلة فيه.</p>
+    </div>
+  </section>
+
+  <!-- ---------- FINAL SURPRISE TRIGGER ---------- -->
+  <section id="final-trigger" class="section">
+    <span class="motif loop-anim" style="top:4%; inset-inline-start:8%;" aria-hidden="true">🌸</span>
+    <p class="trigger-title reveal">وصلنا للنهاية…</p>
+    <p class="trigger-sub reveal">بس لسه ما خلصت هديتك.</p>
+    <button id="gift-btn" type="button" class="reveal loop-anim">استلمي هديتك الآن 🎁</button>
+  </section>
+
+  <!-- ---------- GIFT REVEAL (hidden until triggered) ---------- -->
+  <section id="gift-reveal" class="hidden">
+    <div class="gift-box loop-anim" aria-hidden="true">🎁</div>
+    <p class="gift-title" id="gift-title">رفيف…</p>
+
+    <div class="code-card hidden" id="code-card">
+      <div class="code-card-inner">
+        <p class="code-label">هذه هديتك يا رفيف 🤍</p>
+        <p class="code-value" id="code-value" dir="ltr"></p>
+      </div>
+    </div>
+
+    <button id="copy-btn" type="button" class="hidden">نسخ الكود</button>
+    <p class="copy-note" id="copy-note" aria-live="polite"></p>
+  </section>
+
+  <!-- ---------- ENDING ---------- -->
+  <section id="ending" class="section hidden">
+    <p class="ending-line reveal">مبروك تخرجك يا رفيف 🤍</p>
+    <p class="ending-sub reveal">تأخرت عليك بالهدية، بس كنت أبيها تكون شي تتذكرينه.</p>
+    <p class="ending-sub reveal" style="margin-top:-24px;">مني لك، وبداية لأيام أجمل.</p>
+    <p class="ending-mark reveal">🌅 7:00 AM — بداية جديدة</p>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
