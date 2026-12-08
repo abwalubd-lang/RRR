@@ -69,6 +69,7 @@
     document.body.classList.add("opened");
     burst(enter.parentNode, 18, "50%", "62%");
     snow.boost();
+    meteorShower();
   });
 
   /* ================= reveal ================= */
@@ -112,18 +113,48 @@
 
   /* ================= gift ================= */
   var giftBox = document.getElementById("gift-box");
+  var giftStage = document.getElementById("gift-stage");
   var giftCard = document.getElementById("gift-card");
   giftBox.addEventListener("click", function(){
     if(giftBox.classList.contains("open")) return;
     giftBox.classList.add("open");
+    giftStage.classList.add("open");
     giftBox.setAttribute("aria-expanded", "true");
-    burst(giftBox, 30, "50%", "40%");
+    burst(giftStage, 36, "50%", "42%");
+    setTimeout(function(){ burst(giftStage, 20, "50%", "38%"); }, 350);
     snow.boost();
+    meteorShower();
     setTimeout(function(){
       giftCard.hidden = false;
-      giftCard.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block:"center" });
-    }, reduced ? 0 : 650);
+      giftCard.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block:"start" });
+    }, reduced ? 0 : 900);
   });
+
+  /* ================= shooting stars ================= */
+  var meteorBox = document.getElementById("meteors");
+  function meteor(){
+    if(reduced || document.hidden) return;
+    var m = document.createElement("span");
+    m.className = "meteor";
+    var vw = window.innerWidth, vh = window.innerHeight;
+    m.style.left = (vw * (0.25 + Math.random() * 0.85)) + "px";
+    m.style.top = (vh * (Math.random() * 0.4)) + "px";
+    m.style.setProperty("--ang", (-(24 + Math.random() * 18)) + "deg");
+    m.style.setProperty("--len", (110 + Math.random() * 120) + "px");
+    m.style.setProperty("--dist", (Math.max(vw, 500) * (0.5 + Math.random() * 0.4)) + "px");
+    m.style.setProperty("--dur", (0.8 + Math.random() * 0.6) + "s");
+    meteorBox.appendChild(m);
+    setTimeout(function(){ m.remove(); }, 1600);
+  }
+  function meteorLoop(){
+    meteor();
+    if(Math.random() < 0.3) setTimeout(meteor, 260);
+    setTimeout(meteorLoop, 2200 + Math.random() * 3200);
+  }
+  function meteorShower(){
+    for(var i = 0; i < 6; i++) setTimeout(meteor, i * 180);
+  }
+  setTimeout(meteorLoop, 1200);
 
   /* ================= snow ================= */
   var snow = (function(){
