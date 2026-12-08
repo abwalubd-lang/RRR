@@ -3,7 +3,7 @@
    ========================================================= */
 @font-face{
   font-family:"Thmanyah Serif Display";
-  src:url("assets/fonts/thmanyah-serif-display-black.woff2") format("woff2"),
+  src:url("assets/fonts/thmanyah-serif-display-black.woff2?v=20261208") format("woff2"),
       url("assets/fonts/thmanyah-serif-display-black.otf") format("opentype");
   font-weight:900;
   font-style:normal;
