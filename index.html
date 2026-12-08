@@ -3,128 +3,302 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ديسمبر · رفيف</title>
-<meta name="theme-color" content="#151b26">
+<title>رفيف</title>
+<meta name="theme-color" content="#0a1236">
 
+<link rel="preload" href="assets/fonts/thmanyah-serif-display-black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="is-locked">
 
+<!-- ================= shared drawings ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- pine tree with snow -->
+    <symbol id="pine" viewBox="0 0 60 100">
+      <path d="M30 0L48 32H40L54 56H44L60 84H0L16 56H6L20 32H12Z" fill="currentColor"/>
+      <rect x="26.5" y="84" width="7" height="14" fill="currentColor"/>
+      <path d="M30 0L38.5 15Q35 18 32 14.5Q29 18 26 14.5Q23.5 17.5 21.5 15Z" fill="#f4f8ff"/>
+      <path d="M12 32H48Q45.5 37.5 41.5 34.5Q38 39 34 35Q30 39.5 26 35Q22 39 18.5 34.5Q14.5 37.5 12 32Z" fill="#f4f8ff"/>
+      <path d="M6 56H54Q51 62 46.5 58.5Q42 63.5 37.5 59Q33 64 29 59Q24.5 64 20.5 59Q16 63.5 12 58.5Q8 61.5 6 56Z" fill="#f4f8ff"/>
+      <path d="M0 84H60Q57 90 51.5 86.5Q46 92 40.5 87Q35.5 92 30 87Q24.5 92 19.5 87Q14 92 8.5 86.5Q3 90 0 84Z" fill="#f4f8ff"/>
+    </symbol>
+
+    <!-- six arm snowflake -->
+    <symbol id="flake" viewBox="-50 -50 100 100">
+      <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+        <g id="arm"><path d="M0 0V-44M0-16L-11-27M0-16L11-27M0-30L-8-38M0-30L8-38"/></g>
+        <use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/>
+        <use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/>
+        <use href="#arm" transform="rotate(300)"/>
+      </g>
+    </symbol>
+
+    <!-- four point sparkle -->
+    <symbol id="sparkle" viewBox="-10 -10 20 20">
+      <path d="M0-10Q1.2-1.2 10 0Q1.2 1.2 0 10Q-1.2 1.2-10 0Q-1.2-1.2 0-10Z" fill="currentColor"/>
+    </symbol>
+
+    <!-- winter landscape -->
+    <symbol id="landscape" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#7f8fd0"/><stop offset="1" stop-color="#5d6cb3"/>
+        </linearGradient>
+        <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#c9d6f6"/><stop offset="1" stop-color="#9fb2e6"/>
+        </linearGradient>
+        <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe8fb"/>
+        </linearGradient>
+        <radialGradient id="windowGlow">
+          <stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- far hills + castle -->
+      <path d="M0 400C180 350 360 372 540 392C700 410 820 330 980 338C1140 346 1280 392 1440 380V600H0Z" fill="url(#hillFar)"/>
+      <g fill="#6676bd" transform="translate(860 262)">
+        <rect x="20" y="40" width="90" height="50"/>
+        <rect x="0" y="22" width="22" height="68"/><path d="M-4 24L11-14L26 24Z"/>
+        <rect x="108" y="22" width="22" height="68"/><path d="M104 24L119-14L134 24Z"/>
+        <rect x="50" y="8" width="30" height="40"/><path d="M45 10L65-40L85 10Z"/>
+        <rect x="34" y="28" width="14" height="20"/><path d="M31 30L41 4L51 30Z"/>
+        <rect x="82" y="28" width="14" height="20"/><path d="M79 30L89 4L99 30Z"/>
+        <line x1="65" y1="-40" x2="65" y2="-56" stroke="#6676bd" stroke-width="2"/>
+        <path d="M65-56L78-52L65-48Z"/>
+        <g fill="#ffe3a3"><rect x="61" y="20" width="8" height="12" rx="4"/><rect x="8" y="40" width="6" height="9" rx="3"/><rect x="116" y="40" width="6" height="9" rx="3"/><rect x="38" y="58" width="6" height="9" rx="3"/><rect x="86" y="58" width="6" height="9" rx="3"/></g>
+      </g>
+
+      <!-- mid hills + trees -->
+      <path d="M0 470C220 426 420 446 640 466C860 486 1040 436 1240 446C1340 452 1400 462 1440 466V600H0Z" fill="url(#hillMid)"/>
+      <g color="#1d2a66">
+        <use href="#pine" x="170" y="368" width="54" height="90"/>
+        <use href="#pine" x="215" y="390" width="40" height="66"/>
+        <use href="#pine" x="420" y="378" width="50" height="84"/>
+        <use href="#pine" x="1080" y="356" width="56" height="94"/>
+        <use href="#pine" x="1130" y="380" width="40" height="66"/>
+        <use href="#pine" x="1300" y="372" width="50" height="84"/>
+      </g>
+
+      <!-- cottage -->
+      <g transform="translate(640 396)">
+        <circle cx="72" cy="78" r="70" fill="url(#windowGlow)" opacity=".6"/>
+        <rect x="104" y="6" width="16" height="36" fill="#3a2f55"/>
+        <rect x="100" y="0" width="24" height="9" rx="4" fill="#f4f8ff"/>
+        <g class="smoke" fill="#dfe6fb">
+          <circle cx="112" cy="-12" r="7"/><circle cx="120" cy="-30" r="9"/><circle cx="110" cy="-52" r="11"/>
+        </g>
+        <rect x="20" y="48" width="104" height="62" fill="#4a3a6b"/>
+        <path d="M6 52L72 4L138 52Z" fill="#2f2550"/>
+        <path d="M0 56Q4 46 12 47L72 2L132 47Q140 46 144 56Q136 62 128 56Q120 64 110 57Q100 64 92 57Q82 64 72 57Q62 64 52 57Q44 64 34 57Q24 64 16 56Q8 62 0 56Z" fill="#f4f8ff"/>
+        <rect x="34" y="66" width="24" height="22" rx="3" fill="#ffd98a"/>
+        <path d="M46 66V88M34 77H58" stroke="#4a3a6b" stroke-width="2.5"/>
+        <rect x="86" y="72" width="22" height="38" rx="11" fill="#2a1f45"/>
+        <circle cx="102" cy="92" r="1.8" fill="#ffd98a"/>
+        <rect x="64" y="22" width="16" height="16" rx="8" fill="#ffd98a"/>
+      </g>
+
+      <!-- near snow + trees -->
+      <g color="#141d4d">
+        <use href="#pine" x="40" y="410" width="80" height="134"/>
+        <use href="#pine" x="560" y="452" width="46" height="76"/>
+        <use href="#pine" x="840" y="440" width="58" height="96"/>
+        <use href="#pine" x="1360" y="400" width="84" height="140"/>
+      </g>
+      <path d="M0 528C280 498 520 516 720 524C960 534 1180 502 1440 518V600H0Z" fill="url(#hillNear)"/>
+      <g fill="#e4ecfc">
+        <ellipse cx="420" cy="560" rx="120" ry="10"/><ellipse cx="1040" cy="556" rx="150" ry="12"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="sky" aria-hidden="true">
+  <div class="aurora"></div>
+  <div class="stars" id="stars"></div>
+</div>
 <canvas id="snow" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
 
 <audio id="music" src="assets/music.mp3" preload="auto" loop></audio>
 
-<!-- ============ Opening ============ -->
-<div id="intro" role="dialog" aria-label="بداية">
-  <div class="intro-inner">
-    <p class="intro-date" dir="ltr">December · 2026</p>
-    <h1 class="intro-name">رفيف</h1>
-    <p class="intro-line">شي بسيط، قبل ما تخلص السنة</p>
-    <button id="enter" type="button" class="btn-line">افتحي</button>
-    <p class="intro-note">مع صوت، إذا تقدرين</p>
-  </div>
-</div>
-
-<!-- ============ Sound toggle ============ -->
 <button id="sound" type="button" class="sound" aria-label="إيقاف الموسيقى" aria-pressed="true">
   <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 </button>
 
-<main id="site" aria-hidden="true">
+<main>
 
-  <!-- Hero -->
-  <header class="hero">
-    <p class="kicker" dir="ltr">31 · 12</p>
-    <h2 class="hero-title">آخر ديسمبر</h2>
-    <p class="hero-sub">برد، وليل طويل، وسنة كاملة تقفل بابها بهدوء.</p>
-    <span class="scroll-cue" aria-hidden="true"></span>
+  <!-- ============ HERO / OPENING ============ -->
+  <header class="hero" id="hero">
+    <div class="moon" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="eyebrow">
+        <svg class="ico-flake" aria-hidden="true"><use href="#flake" width="100%" height="100%"/></svg>
+        ديسمبر ٢٠٢٦
+        <svg class="ico-flake" aria-hidden="true"><use href="#flake" width="100%" height="100%"/></svg>
+      </p>
+      <h1 class="hero-name">رفيف</h1>
+      <p class="hero-line">قبل لا تخلص السنة عندي لك شي</p>
+
+      <button id="enter" type="button" class="btn-magic">
+        <span>افتحي</span>
+      </button>
+      <p class="hero-hint" id="hero-hint">شغلي الصوت قبل</p>
+
+      <a href="#letter" class="scroll-cue" id="scroll-cue" aria-label="انزلي تحت">
+        <span>انزلي تحت</span>
+        <i aria-hidden="true"></i>
+      </a>
+    </div>
+
+    <svg class="land" aria-hidden="true"><use href="#landscape" width="100%" height="100%"/></svg>
   </header>
 
-  <!-- Letter -->
-  <section class="block letter">
-    <p class="num">01</p>
-    <div class="letter-body">
-      <p>كل ما يجي ديسمبر أحس الوقت يمشي أبطأ شوي، كأنه يعطينا فرصة نلتفت ورا ونشوف وش صار.</p>
-      <p>وأنا لما ألتفت على هالسنة، أشوفك أنتِ فيها.</p>
-      <p>سنة تخرجك. ١٢ سنة تعب وسهر وصلتي بعدها لآخر الطريق، وبديتي طريق جديد. وهذا بروحه يكفي يخلي ٢٠٢٦ سنة تنذكر.</p>
-      <p>فحبيت ما تعدّي آخر أيامها بدون شي صغير مني.</p>
-    </div>
+  <!-- ============ LETTER ============ -->
+  <section class="section" id="letter">
+    <article class="page reveal">
+      <svg class="corner c1" aria-hidden="true"><use href="#flake" width="100%" height="100%"/></svg>
+      <svg class="corner c2" aria-hidden="true"><use href="#flake" width="100%" height="100%"/></svg>
+      <h2 class="page-title">سنتك كانت غير</h2>
+      <p class="lead">كل ما جا ديسمبر أحس الوقت يمشي على خفيف وكأنه يعطينا فرصة نلتفت ونشوف وش صار</p>
+      <p>ولما ألتفت على هالسنة أشوفك فيها</p>
+      <p>هالسنة تخرجتي بعد ١٢ سنة تعب وسهر ووصلتي وبديتي طريق جديد وهذا لحاله يكفي يخلي ٢٠٢٦ سنة ما تنتسى</p>
+      <p>وما بغيتها تخلص بدون شي صغير مني</p>
+    </article>
   </section>
 
-  <!-- Quote -->
-  <section class="block quiet">
-    <blockquote>
-      <p>إنْ كانَ في الصُّدَفِ أزمانٌ رائعةٌ</p>
-      <p>فإنّكِ خيرُ ما جادَتْ بهِ الصُّدَفُ</p>
-    </blockquote>
+  <!-- ============ POEM ============ -->
+  <section class="section poem reveal">
+    <svg class="poem-flake" aria-hidden="true"><use href="#flake" width="100%" height="100%"/></svg>
+    <p>إنْ كانَ في الصُّدَفِ أزمانٌ رائعةٌ</p>
+    <p>فإنّكِ خيرُ ما جادَتْ بهِ الصُّدَفُ</p>
   </section>
 
-  <!-- Winter list -->
-  <section class="block winter">
-    <p class="num">02</p>
-    <h3 class="block-title">أشياء تشبه شتاك</h3>
-    <ol class="list">
-      <li>
-        <span class="list-k" dir="ltr">7:00</span>
-        <span class="list-v">الصبح بدري، والدنيا هادية، وكوب شي حار بين يدينك. وقتك المفضل، بس بنسخته الشتوية.</span>
-      </li>
-      <li>
-        <span class="list-k">مسلسل</span>
-        <span class="list-v">حلقة كورية ثانية ورا الأولى، وبطانية، و"بس حلقة وحدة بعد".</span>
-      </li>
-      <li>
-        <span class="list-k">كوكي</span>
-        <span class="list-v">يتدفّى جنبك ويسوي نفسه مو مهتم، وهو أكثر واحد مهتم.</span>
-      </li>
-      <li>
-        <span class="list-k" dir="ltr">Show Me Love</span>
-        <span class="list-v">تشتغل وأنتِ تطالعين المطر من الشباك.</span>
-      </li>
-      <li>
-        <span class="list-k">دوار الشمس</span>
-        <span class="list-v">لأن حتى بالشتا، فيه ناس يجيبون معهم شمس.</span>
-      </li>
-    </ol>
-  </section>
+  <!-- ============ WINTER LIST ============ -->
+  <section class="section">
+    <h2 class="section-title reveal">أشياء تشبه شتاك</h2>
 
-  <!-- Gift -->
-  <section class="block gift" id="gift">
-    <p class="num">03</p>
-    <h3 class="block-title">وهذي هديتك</h3>
+    <div class="cards">
+      <div class="card reveal">
+        <svg class="card-ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 26H44V44A10 10 0 0 1 34 54H22A10 10 0 0 1 12 44Z"/>
+          <path d="M44 30H49A6 6 0 0 1 49 42H44"/>
+          <path class="steam" d="M22 18C20 15 24 13 22 9M30 18C28 15 32 13 30 9M38 18C36 15 40 13 38 9"/>
+        </svg>
+        <h3 class="card-k num-latin">7:00</h3>
+        <p>الصبح بدري والدنيا هادية وكوب شي حار بين يدينك</p>
+      </div>
 
-    <div class="envelope" id="envelope">
-      <button type="button" class="envelope-btn" id="open-gift" aria-expanded="false" aria-controls="gift-inner">
-        <span class="seal" aria-hidden="true"></span>
-        <span class="envelope-label">اضغطي عشان تفتحينها</span>
-      </button>
+      <div class="card reveal">
+        <svg class="card-ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="14" width="48" height="32" rx="5"/>
+          <path d="M24 54H40M32 46V54"/>
+          <path d="M32 38C26 34 23 31 23 27.5A4.5 4.5 0 0 1 32 26A4.5 4.5 0 0 1 41 27.5C41 31 38 34 32 38Z" fill="currentColor" stroke="none"/>
+        </svg>
+        <h3 class="card-k">مسلسل كوري</h3>
+        <p>حلقة ورا حلقة وبطانية وكلمة بس حلقة وحدة بعد</p>
+      </div>
 
-      <div class="gift-inner" id="gift-inner" hidden>
-        <p class="gift-lead">حطيت لك شي في محفظتك على بلايستيشن.</p>
-        <p>وما راح أقولك كم.. أبيك تشوفينه بنفسك.</p>
-        <div class="steps">
-          <p class="steps-title">كيف تشوفينه</p>
-          <ol>
-            <li>افتحي تطبيق <span dir="ltr">PlayStation App</span></li>
-            <li>من الإعدادات، ادخلي على إدارة الحساب والمدفوعات</li>
-            <li>وشوفي رصيد محفظتك</li>
-          </ol>
-        </div>
-        <p class="gift-after">اختاري لعبة تدفّيك هالشتا، وإذا حرتي.. تعرفين مين تسألين.</p>
+      <div class="card reveal">
+        <svg class="card-ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 14C32 10 22 14 20 24C18 32 20 40 26 46L22 56"/>
+          <path d="M26 46C34 50 44 46 46 38C47 33 45 28 42 26"/>
+          <path d="M40 14C46 16 50 20 50 24L44 26C42 22 41 18 40 14Z" fill="currentColor"/>
+          <circle cx="38" cy="20" r="1.8" fill="currentColor" stroke="none"/>
+          <path d="M28 30C32 34 38 36 42 34"/>
+          <path d="M30 56H38"/>
+        </svg>
+        <h3 class="card-k">كوكي</h3>
+        <p>يتدفى جنبك ويسوي نفسه مو مهتم وهو أكثر واحد مهتم</p>
+      </div>
+
+      <div class="card reveal">
+        <svg class="card-ico" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M24 46V14L50 8V40"/>
+          <ellipse cx="18" cy="46" rx="7" ry="5.5" fill="currentColor"/>
+          <ellipse cx="44" cy="40" rx="7" ry="5.5" fill="currentColor"/>
+          <path d="M24 22L50 16"/>
+        </svg>
+        <h3 class="card-k num-latin">Show Me Love</h3>
+        <p>تشتغل وانتي تطالعين المطر من الشباك</p>
+      </div>
+
+      <div class="card reveal">
+        <svg class="card-ico" viewBox="0 0 64 64" aria-hidden="true">
+          <g fill="currentColor">
+            <ellipse cx="32" cy="12" rx="4.5" ry="9"/>
+            <ellipse cx="32" cy="12" rx="4.5" ry="9" transform="rotate(45 32 28)"/>
+            <ellipse cx="32" cy="12" rx="4.5" ry="9" transform="rotate(90 32 28)"/>
+            <ellipse cx="32" cy="12" rx="4.5" ry="9" transform="rotate(135 32 28)"/>
+            <ellipse cx="32" cy="12" rx="4.5" ry="9" transform="rotate(180 32 28)"/>
+            <ellipse cx="32" cy="12" rx="4.5" ry="9" transform="rotate(225 32 28)"/>
+            <ellipse cx="32" cy="12" rx="4.5" ry="9" transform="rotate(270 32 28)"/>
+            <ellipse cx="32" cy="12" rx="4.5" ry="9" transform="rotate(315 32 28)"/>
+          </g>
+          <circle cx="32" cy="28" r="8" fill="#1a2560"/>
+          <path d="M32 44V60M32 52C36 48 42 48 44 50C40 54 36 54 32 52" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <h3 class="card-k">دوار الشمس</h3>
+        <p>لأن حتى بالشتا فيه ناس معهم شمس</p>
       </div>
     </div>
   </section>
 
-  <!-- Ending -->
+  <!-- ============ GIFT ============ -->
+  <section class="section gift" id="gift">
+    <h2 class="section-title reveal">وهذي هديتك</h2>
+
+    <button type="button" class="gift-box reveal" id="gift-box" aria-expanded="false" aria-controls="gift-card" aria-label="افتحي الهدية">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <ellipse cx="100" cy="186" rx="70" ry="8" fill="#0a1236" opacity=".35"/>
+        <g class="box-body">
+          <rect x="34" y="88" width="132" height="94" rx="8" fill="#b52d4c"/>
+          <rect x="34" y="88" width="132" height="14" fill="#8f1f3a" opacity=".55"/>
+          <rect x="91" y="88" width="18" height="94" fill="#f3d58a"/>
+          <g fill="#fff" opacity=".9">
+            <use href="#flake" x="44" y="120" width="22" height="22" color="#ffe9ef"/>
+            <use href="#flake" x="128" y="140" width="18" height="18" color="#ffe9ef"/>
+            <use href="#flake" x="56" y="154" width="14" height="14" color="#ffe9ef"/>
+          </g>
+        </g>
+        <g class="box-lid">
+          <rect x="26" y="66" width="148" height="28" rx="7" fill="#c9385a"/>
+          <rect x="91" y="66" width="18" height="28" fill="#f3d58a"/>
+          <path d="M26 74Q30 62 40 66H160Q170 62 174 74Q166 80 158 74Q150 82 140 75Q130 82 120 75Q110 82 100 75Q90 82 80 75Q70 82 60 75Q50 82 42 74Q34 80 26 74Z" fill="#f4f8ff"/>
+          <path d="M100 66C84 40 58 42 62 56C65 66 86 66 100 66Z" fill="#f3d58a"/>
+          <path d="M100 66C116 40 142 42 138 56C135 66 114 66 100 66Z" fill="#f3d58a"/>
+          <circle cx="100" cy="64" r="8" fill="#e0b85e"/>
+        </g>
+      </svg>
+      <span class="gift-tap">اضغطي على الهدية</span>
+    </button>
+
+    <div class="gift-card" id="gift-card" hidden>
+      <p class="gift-lead">حطيت لك شي في محفظتك ببلايستيشن</p>
+      <p class="gift-sub">وكم المبلغ ما راح أقوله أبيك تشوفينه بنفسك</p>
+      <ol class="steps">
+        <li><b>١</b><span>افتحي تطبيق <bdi>PlayStation App</bdi></span></li>
+        <li><b>٢</b><span>ادخلي الإعدادات وبعدها إدارة الحساب والمدفوعات</span></li>
+        <li><b>٣</b><span>وشوفي رصيد محفظتك</span></li>
+      </ol>
+      <p class="gift-after">واختاري لعبة تونسك هالشتا</p>
+    </div>
+  </section>
+
+  <!-- ============ ENDING ============ -->
   <footer class="ending">
-    <p class="ending-year" dir="ltr">2027</p>
-    <p class="ending-line">كل عام وأنتِ بخير يا رفيف</p>
-    <p class="ending-sub">وعسى السنة الجاية أحلى من اللي قبلها، وأهدى، وأقرب لكل شي تبينه.</p>
-    <p class="sign">عبود</p>
+    <div class="moon moon-end" aria-hidden="true"></div>
+    <div class="ending-copy">
+      <p class="year reveal">٢٠٢٧</p>
+      <p class="ending-line reveal">كل عام وانتي بخير يا رفيف</p>
+      <p class="ending-sub reveal">عسى سنتك الجاية أحلى وأهدى وأقرب لكل شي تبينه</p>
+      <p class="sign reveal">عبود</p>
+    </div>
+    <svg class="land land-end" aria-hidden="true"><use href="#landscape" width="100%" height="100%"/></svg>
   </footer>
 
 </main>
