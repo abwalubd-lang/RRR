@@ -1,491 +1,257 @@
-
 (function(){
   "use strict";
 
-  /* ============================================================
-     المتغيرات المهمة — عدّلي هنا بسهولة
-     ============================================================ */
-  const HER_NAME    = "رفيف";
-  const SECRET_CODE = "The Notebook";     // الرقم السري لدخول الموقع
-  const GIFT_CODE   = "3Q6M-GT8D-2H3Q"; // كود الهدية (لا يظهر في الصفحة إلا في النهاية)
-  // ملاحظة: الأغنية مدمجة الآن مباشرة داخل عنصر <audio> بالأسفل (Base64)، ما تحتاجين ملف منفصل
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SPARKLE = '<svg viewBox="-10 -10 20 20"><path d="M0-10Q1.2-1.2 10 0Q1.2 1.2 0 10Q-1.2 1.2-10 0Q-1.2-1.2 0-10Z" fill="currentColor"/></svg>';
 
-  const WRONG_MESSAGES = [
-    "همم… مو هذا الرقم 🤍",
-    "جربي مرة ثانية، أحس إنك قريبة 👀",
-    "قربتي أكيد، حاولي مرة ثانية 🌻"
-  ];
+  /* ================= music ================= */
+  var music = document.getElementById("music");
+  var sound = document.getElementById("sound");
+  var TARGET_VOL = 0.75, fadeTimer = null;
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reducedMotion){ document.body.classList.add("reduced-motion"); }
-
-  /* ============================================================
-     أدوات مساعدة: بتلات ورد / توهج
-     ============================================================ */
-  const petalLayer = document.getElementById("petal-layer");
-  const glowBurst   = document.getElementById("glow-burst");
-  const PETAL_EMOJIS = ["🌸","🌼","🤍"];
-
-  function spawnPetals(count){
-    if(reducedMotion) return;
-    for(let i=0;i<count;i++){
-      const p = document.createElement("span");
-      p.className = "petal";
-      p.textContent = PETAL_EMOJIS[Math.floor(Math.random()*PETAL_EMOJIS.length)];
-      const left = Math.random()*100;
-      const duration = 3 + Math.random()*2.2;
-      const delay = Math.random()*0.6;
-      const drift = (Math.random()*80 - 40) + "px";
-      p.style.left = left + "vw";
-      p.style.fontSize = (14 + Math.random()*12) + "px";
-      p.style.setProperty("--drift", drift);
-      p.style.animationDuration = duration + "s";
-      p.style.animationDelay = delay + "s";
-      petalLayer.appendChild(p);
-      setTimeout(()=> p.remove(), (duration+delay)*1000 + 200);
-    }
+  function fadeTo(vol, ms, done){
+    clearInterval(fadeTimer);
+    var start = music.volume, steps = Math.max(1, Math.round(ms / 50)), i = 0;
+    fadeTimer = setInterval(function(){
+      i++;
+      music.volume = Math.min(1, Math.max(0, start + (vol - start) * (i / steps)));
+      if(i >= steps){ clearInterval(fadeTimer); if(done) done(); }
+    }, 50);
+  }
+  function setSoundUI(on){
+    sound.classList.toggle("on", on);
+    sound.setAttribute("aria-pressed", on ? "true" : "false");
+    sound.setAttribute("aria-label", on ? "إيقاف الموسيقى" : "تشغيل الموسيقى");
+  }
+  function playMusic(){
+    music.volume = 0;
+    var p = music.play();
+    var ok = function(){ setSoundUI(true); fadeTo(TARGET_VOL, 2500); };
+    if(p && p.then) return p.then(ok);
+    ok(); return Promise.resolve();
   }
 
-  function playGlow(){
-    if(reducedMotion){ return; }
-    glowBurst.classList.remove("play");
-    void glowBurst.offsetWidth; // restart animation
-    glowBurst.classList.add("play");
-  }
+  // يحاول يشغل الموسيقى أول ما تنفتح الصفحة
+  // واذا المتصفح منع الصوت تشتغل مع أول ضغطة على افتحي
+  playMusic().catch(function(){ setSoundUI(false); });
 
-  /* ============================================================
-     شاشة الرقم السري
-     ============================================================ */
-  const lockScreen  = document.getElementById("lock-screen");
-  const lockForm     = document.getElementById("lock-form");
-  const secretInput  = document.getElementById("secret-input");
-  const lockHint      = document.getElementById("lock-hint");
-  const site           = document.getElementById("site");
-  const guessHintBtn    = document.getElementById("guess-hint-btn");
-  const guessHintText     = document.getElementById("guess-hint-text");
-  let wrongAttempts = 0;
-
-  lockForm.addEventListener("submit", function(e){
-    e.preventDefault();
-    const value = secretInput.value.trim();
-
-    if(value.toLowerCase() === SECRET_CODE.toLowerCase()){
-      unlockSite();
-    }else{
-      showWrongMessage();
-      wrongAttempts++;
-      if(wrongAttempts >= 3 && guessHintBtn){
-        guessHintBtn.classList.remove("hidden");
-        guessHintBtn.classList.add("visible");
-      }
-    }
+  sound.addEventListener("click", function(){
+    if(music.paused){ playMusic().catch(function(){}); }
+    else{ setSoundUI(false); fadeTo(0, 600, function(){ music.pause(); }); }
   });
 
-  if(guessHintBtn){
-    guessHintBtn.addEventListener("click", function(){
-      if(guessHintText){
-        guessHintText.textContent = "شوفي الاستوري حق عبود بالانستا 👀";
-        guessHintText.classList.add("show");
+  /* ================= stars ================= */
+  (function(){
+    var box = document.getElementById("stars");
+    var n = window.innerWidth < 600 ? 45 : 80;
+    for(var i = 0; i < n; i++){
+      var s = document.createElement("span");
+      var big = Math.random() < 0.18;
+      s.className = "star" + (big ? "" : " dot") + (big && Math.random() < 0.5 ? " gold" : "");
+      if(big){
+        var size = 8 + Math.random() * 10;
+        s.style.width = s.style.height = size + "px";
+        s.innerHTML = SPARKLE;
       }
+      s.style.left = (Math.random() * 100) + "%";
+      s.style.top = (Math.random() * 100) + "%";
+      s.style.setProperty("--d", (3 + Math.random() * 4) + "s");
+      s.style.setProperty("--delay", (-Math.random() * 6) + "s");
+      box.appendChild(s);
+    }
+  })();
+
+  /* ================= opening ================= */
+  var enter = document.getElementById("enter");
+  enter.addEventListener("click", function(){
+    if(music.paused) playMusic().catch(function(){});
+    document.body.classList.remove("is-locked");
+    document.body.classList.add("opened");
+    burst(enter.parentNode, 18, "50%", "62%");
+    snow.boost();
+    meteorShower();
+  });
+
+  /* ================= reveal ================= */
+  var revealEls = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window && !reduced){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold:0.18, rootMargin:"0px 0px -6% 0px" });
+    revealEls.forEach(function(el, i){
+      if(el.classList.contains("card")) el.style.transitionDelay = ((i % 2) * 0.12) + "s";
+      io.observe(el);
     });
+  }else{
+    revealEls.forEach(function(el){ el.classList.add("in"); });
   }
 
-  function showWrongMessage(){
-    const msg = WRONG_MESSAGES[Math.floor(Math.random()*WRONG_MESSAGES.length)];
-    lockHint.textContent = msg;
-    lockHint.classList.remove("show");
-    void lockHint.offsetWidth;
-    lockHint.classList.add("show");
-
-    secretInput.classList.remove("shake");
-    void secretInput.offsetWidth;
-    secretInput.classList.add("shake");
+  /* ================= sparkle burst ================= */
+  function burst(host, count, left, top){
+    if(reduced) return;
+    var b = document.createElement("div");
+    b.className = "burst";
+    if(left){ b.style.left = left; b.style.top = top; }
+    for(var i = 0; i < count; i++){
+      var s = document.createElement("span");
+      if(Math.random() < 0.4) s.className = "w";
+      var a = Math.random() * Math.PI * 2, d = 70 + Math.random() * 110;
+      var size = 8 + Math.random() * 14;
+      s.style.width = s.style.height = size + "px";
+      s.style.setProperty("--x", (Math.cos(a) * d).toFixed(1) + "px");
+      s.style.setProperty("--y", (Math.sin(a) * d - 30).toFixed(1) + "px");
+      s.style.animationDelay = (Math.random() * 0.15) + "s";
+      s.innerHTML = SPARKLE;
+      b.appendChild(s);
+    }
+    host.style.position = host.style.position || "relative";
+    host.appendChild(b);
+    setTimeout(function(){ b.remove(); }, 1800);
   }
 
-  function unlockSite(){
-    spawnPetals(reducedMotion ? 0 : 26);
-    playGlow();
-    lockScreen.classList.add("opening");
-
+  /* ================= gift ================= */
+  var giftBox = document.getElementById("gift-box");
+  var giftStage = document.getElementById("gift-stage");
+  var giftCard = document.getElementById("gift-card");
+  giftBox.addEventListener("click", function(){
+    if(giftBox.classList.contains("open")) return;
+    giftBox.classList.add("open");
+    giftStage.classList.add("open");
+    giftBox.setAttribute("aria-expanded", "true");
+    burst(giftStage, 36, "50%", "42%");
+    setTimeout(function(){ burst(giftStage, 20, "50%", "38%"); }, 350);
+    snow.boost();
+    meteorShower();
     setTimeout(function(){
-      lockScreen.remove();
-      document.body.style.overflow = "";
-      site.classList.remove("hidden");
-      requestAnimationFrame(function(){
-        site.classList.add("visible");
-        initScrollReveal();
-        initLoopPause();
-      });
-    }, reducedMotion ? 50 : 900);
-  }
+      giftCard.hidden = false;
+      giftCard.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block:"start" });
+    }, reduced ? 0 : 900);
+  });
 
-  /* ============================================================
-     Scroll Reveal
-     ============================================================ */
-  let revealObserver = null;
-  function initScrollReveal(){
-    const targets = document.querySelectorAll(".reveal");
-    if(reducedMotion || !("IntersectionObserver" in window)){
-      targets.forEach(el => el.classList.add("in"));
-      return;
+  /* ================= shooting stars ================= */
+  var meteorBox = document.getElementById("meteors");
+  function meteor(){
+    if(reduced || document.hidden) return;
+    var m = document.createElement("span");
+    m.className = "meteor";
+    var vw = window.innerWidth, vh = window.innerHeight;
+    m.style.left = (vw * (0.25 + Math.random() * 0.85)) + "px";
+    m.style.top = (vh * (Math.random() * 0.4)) + "px";
+    m.style.setProperty("--ang", (-(24 + Math.random() * 18)) + "deg");
+    m.style.setProperty("--len", (110 + Math.random() * 120) + "px");
+    m.style.setProperty("--dist", (Math.max(vw, 500) * (0.5 + Math.random() * 0.4)) + "px");
+    m.style.setProperty("--dur", (0.8 + Math.random() * 0.6) + "s");
+    meteorBox.appendChild(m);
+    setTimeout(function(){ m.remove(); }, 1600);
+  }
+  function meteorLoop(){
+    meteor();
+    if(Math.random() < 0.3) setTimeout(meteor, 260);
+    setTimeout(meteorLoop, 2200 + Math.random() * 3200);
+  }
+  function meteorShower(){
+    for(var i = 0; i < 6; i++) setTimeout(meteor, i * 180);
+  }
+  setTimeout(meteorLoop, 1200);
+
+  /* ================= snow ================= */
+  var snow = (function(){
+    var canvas = document.getElementById("snow");
+    var ctx = canvas.getContext("2d");
+    var flakes = [], w = 0, h = 0, running = true, extra = 0;
+
+    function make(anywhere){
+      var depth = Math.random();
+      var crystal = depth > 0.82;
+      return {
+        x: Math.random() * w,
+        y: anywhere ? Math.random() * h : -20,
+        r: crystal ? 5 + Math.random() * 6 : 0.8 + depth * 2.4,
+        vy: 0.25 + depth * 0.9,
+        sway: Math.random() * Math.PI * 2,
+        swaySpeed: 0.006 + Math.random() * 0.01,
+        rot: Math.random() * Math.PI,
+        rotSpeed: (Math.random() - 0.5) * 0.01,
+        a: crystal ? 0.85 : 0.35 + depth * 0.55,
+        crystal: crystal
+      };
     }
-    revealObserver = new IntersectionObserver(function(entries){
-      entries.forEach(entry=>{
-        if(entry.isIntersecting){
-          entry.target.classList.add("in");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold:0.16, rootMargin:"0px 0px -8% 0px" });
 
-    targets.forEach(el => revealObserver.observe(el));
-  }
-
-  let loopObserver = null;
-  function initLoopPause(){
-    const loopEls = document.querySelectorAll(".loop-anim");
-    if(!loopEls.length || !("IntersectionObserver" in window)) return;
-    loopObserver = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        entry.target.classList.toggle("paused-anim", !entry.isIntersecting);
-      });
-    }, { threshold: 0 });
-    loopEls.forEach(function(el){ loopObserver.observe(el); });
-  }
-
-  /* ============================================================
-     بطاقات الأشياء المفضلة — تفاعل حقيقي عند الضغط
-     ============================================================ */
-  const FAV_MESSAGES = {
-    sun:    "🌻 دايم مشرقة",
-    rose:   "🌸 ناعمة زيك بالضبط",
-    cat:    "🐱 موو~",
-    parrot: "🦜 راح أعضك انتبهي",
-    dog:    "🐶 هزّ ذيله فرح فيك",
-    song:   "🎵 خلها تشتغل",
-    drama:  "🇰🇷 يلا نشوف المقطع"
-  };
-  const FAV_PARTICLES = {
-    sun:    ["🌻","✨"],
-    rose:   ["🌸","🤍"],
-    cat:    ["🐾","💗"],
-    parrot: ["🦜","💚"],
-    dog:    ["🐾","🦴"],
-    song:   ["🎵","🎧"],
-    drama:  ["🎬","✨"]
-  };
-
-  function spawnFavBurst(card, type){
-    if(reducedMotion) return;
-    const emojis = FAV_PARTICLES[type] || ["✨"];
-    for(let i=0;i<5;i++){
-      const p = document.createElement("span");
-      p.className = "fav-particle";
-      p.textContent = emojis[Math.floor(Math.random()*emojis.length)];
-      const angle = Math.PI + Math.random()*Math.PI; // spread upward
-      const dist  = 30 + Math.random()*26;
-      p.style.setProperty("--tx", (Math.cos(angle)*dist).toFixed(1)+"px");
-      p.style.setProperty("--ty", (Math.sin(angle)*dist - 10).toFixed(1)+"px");
-      p.style.animationDelay = (Math.random()*0.06)+"s";
-      card.appendChild(p);
-      p.addEventListener("animationend", function(){ p.remove(); });
+    function resize(){
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.round(Math.min(140, (w * h) / 7000));
+      while(flakes.length < count) flakes.push(make(true));
+      flakes.length = count;
     }
-  }
 
-  function showFavMsg(card, text){
-    const el = card.querySelector(".fav-msg");
-    if(!el) return;
-    el.textContent = text;
-    el.classList.add("show");
-    clearTimeout(el._favTimer);
-    el._favTimer = setTimeout(function(){ el.classList.remove("show"); }, 1400);
-  }
-
-  document.querySelectorAll("[data-fav]").forEach(function(card){
-    card.addEventListener("click", function(){
-      const type = card.getAttribute("data-tap");
-
-      card.classList.remove("poked");
-      void card.offsetWidth;
-      card.classList.add("poked");
-
-      spawnFavBurst(card, type);
-      showFavMsg(card, FAV_MESSAGES[type] || "");
-
-      if(type === "song"){
-        const playerSection = document.getElementById("player-section");
-        if(playerSection){
-          playerSection.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block:"center" });
-        }
-        if(!isPlaying){ playBtn.click(); }
+    function drawCrystal(f){
+      ctx.save();
+      ctx.translate(f.x, f.y);
+      ctx.rotate(f.rot);
+      ctx.strokeStyle = "rgba(255,255,255," + f.a + ")";
+      ctx.lineWidth = Math.max(1, f.r / 6);
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      for(var k = 0; k < 6; k++){
+        ctx.moveTo(0, 0); ctx.lineTo(0, -f.r);
+        ctx.moveTo(0, -f.r * 0.5); ctx.lineTo(-f.r * 0.28, -f.r * 0.75);
+        ctx.moveTo(0, -f.r * 0.5); ctx.lineTo(f.r * 0.28, -f.r * 0.75);
+        ctx.rotate(Math.PI / 3);
       }
+      ctx.stroke();
+      ctx.restore();
+    }
 
-      if(type === "drama"){
-        const dramaSection = document.getElementById("drama-section");
-        if(dramaSection){
-          dramaSection.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block:"center" });
-          dramaSection.classList.add("spotlight");
-          setTimeout(function(){ dramaSection.classList.remove("spotlight"); }, 1200);
+    var windT = 0;
+    function frame(){
+      if(!running) return;
+      ctx.clearRect(0, 0, w, h);
+      windT += 0.0025;
+      var wind = Math.sin(windT) * 0.35;
+      var speed = 1 + extra;
+      extra *= 0.98;
+      for(var i = 0; i < flakes.length; i++){
+        var f = flakes[i];
+        f.sway += f.swaySpeed;
+        f.rot += f.rotSpeed;
+        f.y += f.vy * speed;
+        f.x += Math.sin(f.sway) * 0.4 + wind * (0.4 + f.vy);
+        if(f.y > h + 20){ flakes[i] = make(false); continue; }
+        if(f.x > w + 20) f.x = -20; else if(f.x < -20) f.x = w + 20;
+        if(f.crystal){ drawCrystal(f); }
+        else{
+          ctx.beginPath();
+          ctx.fillStyle = "rgba(255,255,255," + f.a + ")";
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
         }
       }
-    });
-  });
-
-  /* ============================================================
-     مشغل Show Me Love
-     ============================================================ */
-  const audio      = document.getElementById("song-audio");
-  const giftAudio  = document.getElementById("gift-audio");
-  const playBtn      = document.getElementById("play-btn");
-  const playIcon      = document.getElementById("play-icon");
-  const playerFill      = document.getElementById("player-fill");
-  const playerNote        = document.getElementById("player-note");
-  const playerCard          = document.getElementById("player-card");
-
-  const dramaVideo       = document.getElementById("drama-video");
-  const dramaPlayBtn     = document.getElementById("drama-play-btn");
-  const dramaHint        = document.getElementById("drama-hint");
-  const resumeSongBtn    = document.getElementById("resume-song-btn");
-  let songWasPlayingBeforeVideo = false;
-
-  let isPlaying = false;     // Show Me Love (قسم أغنيتها المفضلة)
-  let isGiftPlaying = false; // MMMMM (زر استلمي هديتك الآن)
-
-  /* مدير صوت بسيط: يضمن ما يشتغل غير مصدر صوت/فيديو واحد بنفس اللحظة */
-  function stopSong(){
-    if(isPlaying){
-      audio.pause();
-      isPlaying = false;
-      updatePlayUI();
-    }
-  }
-  function stopGiftAudio(){
-    if(isGiftPlaying){
-      giftAudio.pause();
-      isGiftPlaying = false;
-    }
-  }
-  function stopDrama(){
-    if(dramaVideo && !dramaVideo.paused){ dramaVideo.pause(); }
-  }
-
-  playBtn.addEventListener("click", function(){
-    if(!isPlaying){
-      stopGiftAudio();
-      stopDrama();
-      const playPromise = audio.play();
-      if(playPromise && typeof playPromise.then === "function"){
-        playPromise.then(function(){
-          isPlaying = true;
-          updatePlayUI();
-        }).catch(function(){
-          playerNote.textContent = "تعذر تشغيل الأغنية — تأكدي أن الصوت مضمّن داخل الصفحة 🎧";
-        });
-      }else{
-        isPlaying = true;
-        updatePlayUI();
-      }
-    }else{
-      audio.pause();
-      isPlaying = false;
-      updatePlayUI();
-    }
-  });
-
-  function updatePlayUI(){
-    playIcon.textContent = isPlaying ? "❚❚" : "▶";
-    playBtn.setAttribute("aria-label", isPlaying ? "إيقاف الأغنية" : "تشغيل الأغنية");
-    playerCard.classList.toggle("playing", isPlaying);
-    if(isPlaying){
-      playerNote.textContent = "🎵 تشغيل الآن…";
-    }
-  }
-
-  audio.addEventListener("timeupdate", function(){
-    if(audio.duration){
-      playerFill.style.width = (audio.currentTime/audio.duration*100) + "%";
-    }
-  });
-  audio.addEventListener("ended", function(){
-    isPlaying = false;
-    updatePlayUI();
-    playerFill.style.width = "0%";
-  });
-
-  giftAudio.addEventListener("ended", function(){
-    isGiftPlaying = false;
-  });
-
-  /* ============================================================
-     فيديو المسلسل الكوري + منع تداخل الصوت مع الأغنية
-     ============================================================ */
-  if(dramaPlayBtn && dramaVideo){
-    dramaPlayBtn.addEventListener("click", function(){
-      if(isPlaying){
-        audio.pause();
-        isPlaying = false;
-        updatePlayUI();
-        songWasPlayingBeforeVideo = true;
-      }
-      stopGiftAudio();
-      dramaVideo.setAttribute("controls", "");
-      const playPromise = dramaVideo.play();
-
-      function onOk(){
-        dramaPlayBtn.classList.add("hidden-btn");
-        if(dramaHint){ dramaHint.classList.add("hidden"); }
-      }
-      function onFail(){
-        if(dramaHint){ dramaHint.textContent = "تعذر تشغيل المقطع — تأكدي أن الفيديو مضمّن داخل الصفحة 🎬"; }
-      }
-
-      if(playPromise && typeof playPromise.then === "function"){
-        playPromise.then(onOk).catch(onFail);
-      }else{
-        onOk();
-      }
-    });
-
-    // أي تشغيل للفيديو (حتى لو صار من الـcontrols الأصلية) يوقف الأغنية تلقائيًا
-    dramaVideo.addEventListener("play", function(){
-      if(isPlaying){
-        audio.pause();
-        isPlaying = false;
-        updatePlayUI();
-        songWasPlayingBeforeVideo = true;
-      }
-      stopGiftAudio();
-    });
-
-    dramaVideo.addEventListener("pause", function(){
-      if(songWasPlayingBeforeVideo && resumeSongBtn){
-        resumeSongBtn.classList.remove("hidden");
-      }
-    });
-    dramaVideo.addEventListener("ended", function(){
-      if(songWasPlayingBeforeVideo && resumeSongBtn){
-        resumeSongBtn.classList.remove("hidden");
-      }
-    });
-  }
-
-  if(resumeSongBtn){
-    resumeSongBtn.addEventListener("click", function(){
-      stopGiftAudio();
-      const playPromise = audio.play();
-      function ok(){
-        isPlaying = true;
-        updatePlayUI();
-        resumeSongBtn.classList.add("hidden");
-        songWasPlayingBeforeVideo = false;
-      }
-      if(playPromise && typeof playPromise.then === "function"){
-        playPromise.then(ok).catch(function(){ /* تجاهل */ });
-      }else{
-        ok();
-      }
-    });
-  }
-
-  /* ============================================================
-     المفاجأة النهائية
-     ============================================================ */
-  const giftBtn        = document.getElementById("gift-btn");
-  const finalTrigger      = document.getElementById("final-trigger");
-  const giftReveal          = document.getElementById("gift-reveal");
-  const giftTitle             = document.getElementById("gift-title");
-  const codeCard                = document.getElementById("code-card");
-  const codeValue                 = document.getElementById("code-value");
-  const copyBtn                     = document.getElementById("copy-btn");
-  const copyNote                      = document.getElementById("copy-note");
-  const endingSection                    = document.getElementById("ending");
-
-  giftBtn.addEventListener("click", function(){
-    // نشغّل MMMMM فورًا هنا، لأن ضغطة المستخدم نفسها تعتبر User Interaction
-    // ويسمح بها المتصفح بتشغيل الصوت بدون الحاجة لضغط منفصل على أي مشغل
-    stopSong();
-    stopDrama();
-    try{ giftAudio.currentTime = 0; }catch(err){ /* تجاهل لو المتصفح ما سمح لحظة الاستدعاء */ }
-    const musicPromise = giftAudio.play();
-    if(musicPromise && typeof musicPromise.then === "function"){
-      musicPromise.then(function(){
-        isGiftPlaying = true;
-      }).catch(function(){ /* المتصفح رفض التشغيل التلقائي، تجاهل بهدوء */ });
-    }else{
-      isGiftPlaying = true;
+      requestAnimationFrame(frame);
     }
 
-    giftReveal.classList.remove("hidden");
-    giftReveal.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+    resize();
+    window.addEventListener("resize", resize);
 
-    spawnPetals(reducedMotion ? 0 : 22);
-    playGlow();
-
-    setTimeout(function(){
-      giftTitle.textContent = "هذه هديتك يا " + HER_NAME + " 🤍";
-
-      // الكود يوضع في الصفحة فقط الآن، لأول مرة
-      codeValue.textContent = GIFT_CODE;
-      codeCard.classList.remove("hidden");
-      copyBtn.classList.remove("hidden");
-
-      spawnPetals(reducedMotion ? 0 : 16);
-      endingSection.classList.remove("hidden");
-      initScrollReveal();
-    }, reducedMotion ? 100 : 850);
-  });
-
-  copyBtn.addEventListener("click", function(){
-    copyCode(GIFT_CODE);
-  });
-
-  function copyCode(text){
-    function success(){
-      copyBtn.classList.add("copied");
-      copyBtn.textContent = "تم النسخ 🤍";
-      copyNote.textContent = "تم نسخ هديتك 🤍";
-      setTimeout(function(){
-        copyBtn.classList.remove("copied");
-        copyBtn.textContent = "نسخ الكود";
-      }, 2200);
-    }
-
-    function fail(){
-      // تحديد النص يدويًا كخطة بديلة
-      try{
-        const range = document.createRange();
-        range.selectNodeContents(codeValue);
-        const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-      }catch(err){ /* تجاهل */ }
-      copyNote.textContent = "انسخيه يدويًا من هنا 🤍";
-    }
-
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(success).catch(function(){
-        legacyCopy(text, success, fail);
+    if(reduced){
+      flakes.forEach(function(f){
+        if(f.crystal) drawCrystal(f);
+        else{ ctx.beginPath(); ctx.fillStyle = "rgba(255,255,255," + f.a + ")"; ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill(); }
       });
-    }else{
-      legacyCopy(text, success, fail);
+      return { boost:function(){} };
     }
-  }
 
-  function legacyCopy(text, success, fail){
-    try{
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      const ok = document.execCommand("copy");
-      document.body.removeChild(ta);
-      ok ? success() : fail();
-    }catch(err){
-      fail();
-    }
-  }
+    document.addEventListener("visibilitychange", function(){
+      var was = running;
+      running = !document.hidden;
+      if(running && !was) requestAnimationFrame(frame);
+    });
+    requestAnimationFrame(frame);
+    return { boost:function(){ extra = 1.6; } };
+  })();
 
 })();
