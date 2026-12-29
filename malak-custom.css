@@ -541,3 +541,4 @@ html.angel-theme body.angel-maintenance-mode {
 }
 .angel-maintenance-mode salla-contacts .s-contacts-item { width: 52px; padding: 0; justify-content: center; }
 .angel-maintenance-mode salla-contacts .s-contacts-item .unicode { display: none; }
+.angel-maintenance-mode salla-contacts .s-contacts-item .s-contacts-icon { margin: 0 !important; }
