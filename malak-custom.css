@@ -16,7 +16,6 @@ html:root.angel-theme {
 /* 2) النصوص والأيقونات بيضاء بدون أزرق */
 html.angel-theme .text-primary,
 html.angel-theme .link--primary,
-html.angel-theme .main-categoty a,
 html.angel-theme .s-block__title h2,
 html.angel-theme .s-slider-block__title h2,
 html.angel-theme .angel-features h2.da-cp,
@@ -32,7 +31,6 @@ html.angel-theme .s-add-product-button-mini-checkout-content { color: #ffffff !i
 html.angel-theme .s-button-primary,
 html.angel-theme .btn-primary,
 html.angel-theme .btn--primary,
-html.angel-theme .tabs__product .tab-trigger,
 html.angel-theme .bottom-header,
 html.angel-theme .s-block--faqs .faqs-list input:checked + div .open-badge {
   background: var(--dp-grad) !important;
@@ -66,9 +64,6 @@ html.angel-theme .details-slider .swiper,
 html.angel-theme .details-slider .s-slider-container,
 html.angel-theme .banner-square .box-img,
 html.angel-theme .banner-square img,
-html.angel-theme .tab-trigger,
-html.angel-theme .tabs-wrapper,
-html.angel-theme .tabs__item,
 html.angel-theme .s-form-control,
 html.angel-theme .form-input,
 html.angel-theme .s-quantity-input-container,
@@ -77,10 +72,6 @@ html.angel-theme .filepond--drop-label,
 html.angel-theme .filepond--panel-root,
 html.angel-theme section.total,
 html.angel-theme section.total .details__container,
-html.angel-theme .s-block--payment,
-html.angel-theme .s-payments-list-item,
-html.angel-theme .s-payments-list-item img,
-html.angel-theme .sbc-link,
 html.angel-theme .s-product-card-promotion-title,
 html.angel-theme .s-product-options-grid-mode > div,
 html.angel-theme .s-product-options-grid-mode label { border-radius: 0 !important; }
@@ -151,39 +142,6 @@ html.angel-theme .store-footer .s-social-link a {
 html.angel-theme .s-trust-badges-image { display: none !important; }
 html.angel-theme .s-trust-badges-wrapper { justify-content: center; }
 html.angel-theme .s-trust-badges-content { text-align: center; }
-/* النشرة البريدية: الحقل والزر قطعة وحدة */
-html.angel-theme .store-footer form .flex:has(> .mail-input) {
-  align-items: stretch;
-  overflow: hidden;
-  border: 1px solid var(--dp-line);
-  border-radius: 0;
-  background: #0c1626;
-}
-html.angel-theme .store-footer .mail-input {
-  flex: 1;
-  min-width: 0;
-  height: 44px;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-html.angel-theme .store-footer form salla-button,
-html.angel-theme .store-footer form .s-button-primary {
-  height: 44px;
-  margin: 0 !important;
-  border-radius: 0 !important;
-}
-html.angel-theme .store-footer form .s-button-primary { padding-inline: 1.5rem; }
-html.angel-theme .store-footer form salla-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 84px;
-  color: #ffffff;
-  background: var(--dp-grad);
-}
-
 /* تقارب الأقسام مثل عالي */
 html .index .s-block--banners { padding-top: 0.5rem; padding-bottom: 0.5rem; }
 html .index [component-id="1752353900"] { margin-top: 0 !important; }
@@ -201,11 +159,6 @@ html .product-single .product-availablity,
 html .product-single .main-categoty { justify-content: center; }
 html .product-single .short__description,
 html .product-single .short__description p { text-align: center !important; }
-html .product-single .tabs__product {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-}
 html .product-single .product__description,
 html .product-single .product__description :where(p, h1, h2, h3, h4, h5, h6, li, div, span, strong) { text-align: center !important; }
 html .product-single .product__description img,
@@ -338,12 +291,9 @@ html.angel-theme .opt-text :where(h1, h2, h3, h4, h5, h6) :where(strong, b, span
 html.angel-theme .total-price { font-size: 18px; }
 @media (min-width: 768px) {
   html.angel-theme .s-block--slider-with-bg h2 { font-size: 24px !important; }
-  html.angel-theme .tabs__product .tab-trigger { font-size: 14px; }
 }
 
-/* 13) تثبيت التبويبات الحادة وتوسيط وصف "الأكثر طلباً" */
-html.angel-theme .tabs__product .tab-trigger,
-html.angel-theme .tabs-wrapper.tabs-wrapper__product { border-radius: 0 !important; }
+/* 13) توسيط وصف "الأكثر طلباً" */
 html.angel-theme .s-block--slider-with-bg h2 + p {
   width: 100%;
   max-width: none !important;
@@ -365,14 +315,14 @@ html.angel-theme .s-product-card-entry .s-product-card-content-subtitle {
 html.angel-theme .s-product-card-entry .s-product-card-content-main { min-width: 0; max-width: 100%; }
 
 /* 15) قسم "الأكثر طلباً": نفس لون خلفية الموقع، والصورة تذوب فيه بدون حد فاصل */
-html.angel-theme .s-block--slider-with-bg { background: #070b14 !important; }
+html.angel-theme .s-block--slider-with-bg { background: transparent !important; }
+html.angel-theme .s-block--slider-with-bg .slider-bg {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 70%, transparent);
+}
 html.angel-theme .s-block--slider-with-bg .slider-bg::before {
   opacity: 1 !important;
-  background: linear-gradient(to bottom,
-    #070b14 0%,
-    rgba(7, 11, 20, 0.6) 25%,
-    rgba(7, 11, 20, 0.6) 50%,
-    #070b14 100%) !important;
+  background: rgba(7, 11, 20, 0.65) !important;
 }
 
 /* 16) وصف "الأكثر طلباً" في سطر واحد على كل الجوالات */
@@ -542,3 +492,326 @@ html.angel-theme body.angel-maintenance-mode {
 .angel-maintenance-mode salla-contacts .s-contacts-item { width: 52px; padding: 0; justify-content: center; }
 .angel-maintenance-mode salla-contacts .s-contacts-item .unicode { display: none; }
 .angel-maintenance-mode salla-contacts .s-contacts-item .s-contacts-icon { margin: 0 !important; }
+
+/* 19) سعر "تبدأ من" للمنتجات اللي سعرها حسب الباقة
+   الرقم = أرخص باقة، ويظهر لين يكمل العميل الخيارات ثم يطلع السعر النهائي. إذا غيّرت سعر أرخص باقة في سلة، غيّر رقمها هنا */
+/* خدمات بلاك اوبس 4 */
+#angel-product-1643287624, #search-product-1643287624, .product-single .main-content:has(input[name="id"][value="1643287624"]):has(.product-form :invalid) { --dp-from: "تبدأ من 35"; }
+/* تعديل تطبيقات البروفايل */
+#angel-product-1583146061, #search-product-1583146061, .product-single .main-content:has(input[name="id"][value="1583146061"]):has(.product-form :invalid) { --dp-from: "تبدأ من 19.99"; }
+/* شحن كريبتو كيز */
+#angel-product-1889209009, #search-product-1889209009, .product-single .main-content:has(input[name="id"][value="1889209009"]):has(.product-form :invalid) { --dp-from: "تبدأ من 24.99"; }
+/* تعديل كود 7 */
+#angel-product-1698797510, #search-product-1698797510, .product-single .main-content:has(input[name="id"][value="1698797510"]):has(.product-form :invalid) { --dp-from: "تبدأ من 29.99"; }
+/* شحن رونز الدن رينق */
+#angel-product-427903692, #search-product-427903692, .product-single .main-content:has(input[name="id"][value="427903692"]):has(.product-form :invalid) { --dp-from: "تبدأ من 18.99"; }
+/* شحن رونز الدن رينق */
+#angel-product-114599368, #search-product-114599368, .product-single .main-content:has(input[name="id"][value="114599368"]):has(.product-form :invalid) { --dp-from: "تبدأ من 18.99"; }
+/* تعديل كود 9 */
+#angel-product-1697318433, #search-product-1697318433, .product-single .main-content:has(input[name="id"][value="1697318433"]):has(.product-form :invalid) { --dp-from: "تبدأ من 59.99"; }
+/* تروفيات | Black ops 3 */
+#angel-product-1404971082, #search-product-1404971082, .product-single .main-content:has(input[name="id"][value="1404971082"]):has(.product-form :invalid) { --dp-from: "تبدأ من 19.99"; }
+/* تعديل ساعات اللعب */
+#angel-product-2006408934, #search-product-2006408934, .product-single .main-content:has(input[name="id"][value="2006408934"]):has(.product-form :invalid) { --dp-from: "تبدأ من 59.99"; }
+/* شحن ليكويد ديفينيوم */
+#angel-product-1336725033, #search-product-1336725033, .product-single .main-content:has(input[name="id"][value="1336725033"]):has(.product-form :invalid) { --dp-from: "تبدأ من 15.99"; }
+/* تروفيات الفيتا */
+#angel-product-1041039985, #search-product-1041039985, .product-single .main-content:has(input[name="id"][value="1041039985"]):has(.product-form :invalid) { --dp-from: "تبدأ من 17.99"; }
+/* شحن فلوس وذهب ريد ديد */
+#angel-product-592866362, #search-product-592866362, .product-single .main-content:has(input[name="id"][value="592866362"]):has(.product-form :invalid) { --dp-from: "تبدأ من 37.99"; }
+/* زيادة تروفيات */
+#angel-product-382769051, #search-product-382769051, .product-single .main-content:has(input[name="id"][value="382769051"]):has(.product-form :invalid) { --dp-from: "تبدأ من 17.99"; }
+:is(#angel-product-1643287624, #search-product-1643287624,
+  #angel-product-1583146061, #search-product-1583146061,
+  #angel-product-1889209009, #search-product-1889209009,
+  #angel-product-1698797510, #search-product-1698797510,
+  #angel-product-427903692, #search-product-427903692,
+  #angel-product-114599368, #search-product-114599368,
+  #angel-product-1697318433, #search-product-1697318433,
+  #angel-product-1404971082, #search-product-1404971082,
+  #angel-product-2006408934, #search-product-2006408934,
+  #angel-product-1336725033, #search-product-1336725033,
+  #angel-product-1041039985, #search-product-1041039985,
+  #angel-product-592866362, #search-product-592866362,
+  #angel-product-382769051, #search-product-382769051) :is(.s-product-card-price, .s-search-product-card-price-value),
+:is(.product-single .main-content:has(input[name="id"][value="1643287624"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1583146061"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1889209009"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1698797510"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="427903692"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="114599368"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1697318433"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1404971082"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="2006408934"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1336725033"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1041039985"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="592866362"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="382769051"]):has(.product-form :invalid)) .total-price { font-size: 0 !important; white-space: nowrap; }
+:is(#angel-product-1643287624, #search-product-1643287624,
+  #angel-product-1583146061, #search-product-1583146061,
+  #angel-product-1889209009, #search-product-1889209009,
+  #angel-product-1698797510, #search-product-1698797510,
+  #angel-product-427903692, #search-product-427903692,
+  #angel-product-114599368, #search-product-114599368,
+  #angel-product-1697318433, #search-product-1697318433,
+  #angel-product-1404971082, #search-product-1404971082,
+  #angel-product-2006408934, #search-product-2006408934,
+  #angel-product-1336725033, #search-product-1336725033,
+  #angel-product-1041039985, #search-product-1041039985,
+  #angel-product-592866362, #search-product-592866362,
+  #angel-product-382769051, #search-product-382769051) :is(.s-product-card-price, .s-search-product-card-price-value)::before { content: var(--dp-from) " ر.س"; font-size: 14px; }
+:is(.product-single .main-content:has(input[name="id"][value="1643287624"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1583146061"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1889209009"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1698797510"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="427903692"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="114599368"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1697318433"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1404971082"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="2006408934"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1336725033"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1041039985"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="592866362"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="382769051"]):has(.product-form :invalid)) .total-price::before { content: var(--dp-from) " ر.س"; font-size: 20px; }
+/* عملة الريال: نفس رمز الريال الأصلي */
+:is(#angel-product-1643287624, #search-product-1643287624,
+  #angel-product-1583146061, #search-product-1583146061,
+  #angel-product-1889209009, #search-product-1889209009,
+  #angel-product-1698797510, #search-product-1698797510,
+  #angel-product-427903692, #search-product-427903692,
+  #angel-product-114599368, #search-product-114599368,
+  #angel-product-1697318433, #search-product-1697318433,
+  #angel-product-1404971082, #search-product-1404971082,
+  #angel-product-2006408934, #search-product-2006408934,
+  #angel-product-1336725033, #search-product-1336725033,
+  #angel-product-1041039985, #search-product-1041039985,
+  #angel-product-592866362, #search-product-592866362,
+  #angel-product-382769051, #search-product-382769051) :is(.s-product-card-price, .s-search-product-card-price-value):has(.sicon-sar)::before,
+:is(.product-single .main-content:has(input[name="id"][value="1643287624"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1583146061"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1889209009"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1698797510"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="427903692"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="114599368"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1697318433"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1404971082"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="2006408934"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1336725033"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1041039985"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="592866362"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="382769051"]):has(.product-form :invalid)) .total-price:has(.sicon-sar)::before { content: var(--dp-from) " "; }
+:is(#angel-product-1643287624, #search-product-1643287624,
+  #angel-product-1583146061, #search-product-1583146061,
+  #angel-product-1889209009, #search-product-1889209009,
+  #angel-product-1698797510, #search-product-1698797510,
+  #angel-product-427903692, #search-product-427903692,
+  #angel-product-114599368, #search-product-114599368,
+  #angel-product-1697318433, #search-product-1697318433,
+  #angel-product-1404971082, #search-product-1404971082,
+  #angel-product-2006408934, #search-product-2006408934,
+  #angel-product-1336725033, #search-product-1336725033,
+  #angel-product-1041039985, #search-product-1041039985,
+  #angel-product-592866362, #search-product-592866362,
+  #angel-product-382769051, #search-product-382769051) :is(.s-product-card-price, .s-search-product-card-price-value) .sicon-sar { font-size: 14px; }
+:is(.product-single .main-content:has(input[name="id"][value="1643287624"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1583146061"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1889209009"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1698797510"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="427903692"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="114599368"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1697318433"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1404971082"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="2006408934"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1336725033"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="1041039985"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="592866362"]):has(.product-form :invalid),
+  .product-single .main-content:has(input[name="id"][value="382769051"]):has(.product-form :invalid)) .total-price .sicon-sar { font-size: 20px; }
+
+/* 20) بنرات التصنيفات: نفس المقاس ونفس السطر، محسوبة من قالب الصور نفسه */
+.index [component-id="1752353900"] .box-img {
+  position: relative;
+  aspect-ratio: 660 / 586;
+  overflow: visible !important;
+}
+.index [component-id="1752353900"] .box-img img {
+  position: absolute;
+  top: var(--y, 0%);
+  left: var(--x, 0%);
+  width: var(--w, 100%) !important;
+  max-width: none;
+  height: auto !important;
+}
+.index [component-id="1752353900"] img:is([data-src*="46407e0a"], [src*="46407e0a"]) { --w: 100.00%; --x: 0.00%; --y: 0.00%; }
+.index [component-id="1752353900"] img:is([data-src*="eaf13a1f"], [src*="eaf13a1f"]) { --w: 99.99%; --x: 0.53%; --y: -3.31%; }
+.index [component-id="1752353900"] img:is([data-src*="bf26d585"], [src*="bf26d585"]) { --w: 100.03%; --x: -0.39%; --y: -0.14%; }
+.index [component-id="1752353900"] img:is([data-src*="6cb8d7ec"], [src*="6cb8d7ec"]) { --w: 102.73%; --x: -1.47%; --y: -2.49%; }
+.index [component-id="1752353900"] img:is([data-src*="e7ac5d7e"], [src*="e7ac5d7e"]) { --w: 100.68%; --x: -1.05%; --y: -0.97%; }
+.index [component-id="1752353900"] img:is([data-src*="cf7d99ff"], [src*="cf7d99ff"]) { --w: 98.94%; --x: 1.14%; --y: -0.02%; }
+.index [component-id="1752353900"] img:is([data-src*="97afb964"], [src*="97afb964"]) { --w: 100.15%; --x: 1.02%; --y: 0.39%; }
+.index [component-id="1752353900"] img:is([data-src*="c1a41f8f"], [src*="c1a41f8f"]) { --w: 99.49%; --x: 2.11%; --y: 0.10%; }
+.index [component-id="1752353900"] img:is([data-src*="abb33914"], [src*="abb33914"]) { --w: 102.29%; --x: -1.38%; --y: -1.14%; }
+.index [component-id="1752353900"] img:is([data-src*="8af3be6e"], [src*="8af3be6e"]) { --w: 103.60%; --x: -0.86%; --y: -3.60%; }
+.index [component-id="1752353900"] img:is([data-src*="8d454368"], [src*="8d454368"]) { --w: 99.60%; --x: 2.17%; --y: -2.99%; }
+.index [component-id="1752353900"] img:is([data-src*="68193831"], [src*="68193831"]) { --w: 97.07%; --x: 3.70%; --y: -2.95%; }
+.index [component-id="1752353900"] img:is([data-src*="aa760578"], [src*="aa760578"]) { --w: 105.30%; --x: -1.36%; --y: -2.63%; }
+.index [component-id="1752353900"] img:is([data-src*="fb49a3c7"], [src*="fb49a3c7"]) { --w: 105.13%; --x: -0.26%; --y: -3.92%; }
+.index [component-id="1752353900"] img:is([data-src*="6e39a7e3"], [src*="6e39a7e3"]) { --w: 102.12%; --x: 3.32%; --y: -0.17%; }
+
+/* 21) المسافات: بدون مساحات ميتة وبدون زحمة */
+html.angel-theme .index .s-block { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+html.angel-theme .index .s-block--hero-slider { padding: 0; }
+/* البنرات المربعة تجلس على حافة بنر الواجهة */
+html.angel-theme .index [component-id="834614053"] {
+  position: relative;
+  z-index: 2;
+  margin-top: -3.5rem !important;
+  padding-top: 0;
+}
+/* الفواصل: نقص الفراغ الشفاف اللي داخل الصور نفسها */
+.index [component-id="1927442273"] .box-img { aspect-ratio: 1440 / 310; }
+.index [component-id="434432978"] .box-img { aspect-ratio: 1440 / 160; }
+.index :is([component-id="1927442273"], [component-id="434432978"]) .box-img img {
+  width: 100%;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: 50% 57%;
+}
+html.angel-theme .store-footer { margin-top: 0.5rem; }
+@media (max-width: 767px) {
+  html.angel-theme .index .s-block:not(.s-block--hero-slider, [component-id="834614053"], [component-id="1752353900"]) { margin-top: 0.75rem; }
+}
+@media (min-width: 768px) {
+  html.angel-theme .index .s-block:not(.s-block--hero-slider, [component-id="834614053"], [component-id="1752353900"]) { margin-top: 1.75rem; }
+  html.angel-theme .index [component-id="834614053"] { margin-top: -5.5rem !important; }
+  .index :is([component-id="1927442273"], [component-id="1277152465"]) .container { max-width: 820px; }
+}
+@media (min-width: 1024px) {
+  .index [component-id="1752353900"] .square-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 1.25rem !important;
+  }
+}
+
+/* 22) إخفاء العنوان الترويجي من البطاقات وصفحة المنتج */
+html .s-product-card-promotion-title,
+html .promotion-title { display: none !important; }
+
+/* 23) طرق الدفع: شكلها الأصلي بزوايا ناعمة، بدون المحفظة والكاش */
+html.angel-theme .s-payments-list-item,
+html.angel-theme .s-payments-list-item img { border-radius: 0.375rem; }
+html .s-payments-list-item:has(img:is([src*="customer_wallet"], [src*="/cod"], [alt="cod"])) { display: none !important; }
+
+/* 24) تبويبات المنتج: المفتوح واضح والباقي هادي */
+html .product-single .tabs__product {
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  margin-bottom: 0.75rem;
+  background: #0a1220;
+  border: 1px solid #1b2a44;
+  border-radius: 16px;
+}
+html .product-single .tabs__product .tab-trigger {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  gap: 0.35rem;
+  padding: 0.5rem 0.25rem;
+  font-size: 14px;
+  color: #9fb0c9 !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+html .product-single .tabs__product .tab-trigger::before { display: none !important; }
+html .product-single .tabs__product .tab-trigger i { font-size: 14px; margin: 0; }
+@media (hover: hover) {
+  html .product-single .tabs__product .tab-trigger:hover { color: #ffffff !important; background: #111d31 !important; }
+}
+html .product-single .tabs__product .tab-trigger:focus-visible { outline: 2px solid #7fb0e6; outline-offset: 2px; }
+html .product-single .s-product-tabs:has(#product-tabs-options.is-active) .options-tab,
+html .product-single .s-product-tabs:has(#product-tabs-details.is-active) .description-tab,
+html .product-single .s-product-tabs:has(#product-tabs-faqs.is-active) .reveiws-tab {
+  color: #ffffff !important;
+  background: linear-gradient(180deg, #2f5a96, #234676) !important;
+  border-color: #4a7ab8 !important;
+}
+html .product-single .tabs-wrapper__product {
+  background: #0c1626;
+  border: 1px solid #1b2a44;
+  border-radius: 16px !important;
+}
+
+/* 25) أعلى صفحة المنتج: الاسم ثم الوصف القصير ثم التقييم ثم السعر والتوفر ثم النبذة */
+html .product-single .main-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  align-items: center;
+}
+html .product-single .main-content > * { flex: 0 0 100%; min-width: 0; max-width: 100%; }
+html .product-single .main-content > .flex.flex-col { flex-direction: column-reverse; gap: 0.25rem; margin-top: 0.5rem; order: 1; }
+html .product-single .main-content > .flex.flex-col h1 { font-size: 22px; line-height: 1.5; }
+html .product-single .main-content > .flex.flex-col p { color: #9fb0c9; font-size: 14px; }
+html .product-single .main-content > a.tab-trigger { order: 2; width: 100%; margin-top: 0.5rem; }
+html .product-single .main-content > a.tab-trigger salla-rating-stars { margin-inline: auto; }
+html .product-single .main-content .s-rating-stars-wrapper { justify-content: center; align-items: center; }
+html .product-single .main-content > a.tab-trigger .s-rating-stars-btn-star svg { width: 18px; height: 18px; }
+html .product-single .main-content > a.tab-trigger .s-rating-stars-reviews { color: #9fb0c9; font-size: 13px; }
+html .product-single .main-content > .price { order: 3; flex: 0 0 auto; margin: 0.75rem 0; }
+html .product-single .main-content > .price .total-price { font-size: 24px; line-height: 1.3; }
+html .product-single .main-content > .product-availablity {
+  order: 4;
+  flex: 0 0 auto;
+  margin-inline-start: 0.75rem;
+  padding: 0.125rem 0.75rem 0.125rem 0.75rem;
+  font-size: 13px;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  border-radius: 999px;
+}
+html .product-single .main-content > .short__description {
+  order: 5;
+  padding-top: 0.875rem;
+  border-top: 1px solid #1b2a44;
+}
+html .product-single .short__description p {
+  max-width: 34rem;
+  margin-inline: auto;
+  color: #c3cddb;
+  font-size: 14px;
+  line-height: 1.9;
+  text-wrap: pretty;
+}
+html .product-single .short__description .more-details {
+  display: block;
+  width: max-content;
+  margin: 0.25rem auto 0;
+  color: #ffffff !important;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+html .product-single .main-content > .main-categoty { order: 6; }
+html .product-single .main-content > :is(form, form ~ *) { order: 7; }
+html.angel-theme .main-categoty a { color: #ff4d4d !important; text-underline-offset: 5px; }
+
+/* 26) الشعار أكبر بدون ما يكبر الهيدر */
+html.angel-theme .header-inner .navbar-brand img { transform: scale(1.4); }
+
+/* 27) خلفية المتجر: إضاءة كحلية هادية ثابتة ورا المحتوى */
+html.angel-theme { --footer-bg: transparent; }
+html.angel-theme body:not(.angel-maintenance-mode)::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100lvh;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 55% at 85% 0%, rgba(42, 82, 140, 0.5), transparent 70%),
+    radial-gradient(110% 50% at 5% 100%, rgba(31, 58, 99, 0.55), transparent 70%);
+}
