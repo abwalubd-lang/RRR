@@ -53,6 +53,21 @@ html:root.angel-theme {
 .angel-theme .s-add-product-button-mini-checkout button,
 .angel-theme .btn--primary { border-radius: 0.8rem !important; }
 
+/* توحيد زوايا الحقول والمربعات في صفحة المنتج وغيرها */
+.angel-theme .s-form-control,
+.angel-theme .form-input:not(.mail-input),
+.angel-theme .s-quantity-input-container,
+.angel-theme .filepond--drop-label,
+.angel-theme .filepond--panel-root,
+.angel-theme section.total,
+.angel-theme .s-block--payment { border-radius: 0.8rem !important; }
+.angel-theme .tabs__product .tab-trigger { border-radius: 0.8rem 0.8rem 0 0 !important; }
+.angel-theme .tabs-wrapper__product { border-radius: 0 0 0.8rem 0.8rem !important; }
+.angel-theme .s-payments-list-item,
+.angel-theme .s-payments-list-item img,
+.angel-theme .sbc-link { border-radius: 0.4rem !important; }
+.angel-theme .s-product-card-promotion-title { border-radius: 0 0 0 0.5rem !important; }
+
 /* شريط الجوال السفلي */
 .angel-theme .bottom-header { border-radius: 1.5rem !important; opacity: 1; }
 .angel-theme body[class*="product"]:not(.index) .bottom-header { border-radius: 0 !important; }
@@ -116,7 +131,39 @@ html:root.angel-theme {
   border: 1px solid #ffffff !important;
   border-radius: 0.75rem !important;
 }
-.angel-theme .s-trust-badges-image { filter: brightness(0) invert(1); }
+/* وثيقة العمل الحر: النص والرقم فقط بدون الشعار */
+.angel-theme .s-trust-badges-image { display: none !important; }
+.angel-theme .s-trust-badges-wrapper { justify-content: center; }
+.angel-theme .s-trust-badges-content { text-align: center; }
+/* النشرة البريدية: الحقل والزر قطعة وحدة */
+.angel-theme .store-footer form .flex:has(> .mail-input) {
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--dp-line);
+  border-radius: 0.8rem;
+  background: #0c1626;
+}
+.angel-theme .store-footer .mail-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.angel-theme .store-footer form salla-button,
+.angel-theme .store-footer form .s-button-primary {
+  height: 44px;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+.angel-theme .store-footer form .s-button-primary { padding-inline: 1.5rem; }
+
+/* تقارب الأقسام مثل عالي */
+.index .s-block--banners { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.index [component-id="1752353900"] { margin-top: 0 !important; }
+.index [component-id="1752353900"] .square-grid { gap: 0.75rem; }
 
 /* 9) الثبات والمقاسات */
 .angel-theme .main-content salla-products-list { display: block; min-height: 100vh; }
