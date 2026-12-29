@@ -351,3 +351,16 @@ html.angel-theme .s-block--slider-with-bg h2 + p {
   margin-inline: 0 !important;
   text-align: center !important;
 }
+
+/* 14) العنوان الفرعي في بطاقة المنتج: سطر واحد ونقاط إذا كان طويل */
+html.angel-theme .s-product-card-entry .s-product-card-content-subtitle {
+  display: block !important;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+html.angel-theme .s-product-card-entry .s-product-card-content-main { min-width: 0; max-width: 100%; }
