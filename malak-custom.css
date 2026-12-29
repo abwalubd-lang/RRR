@@ -303,7 +303,6 @@ html.angel-theme .main-content salla-products-list { display: block; min-height:
 @media (max-width: 767px) {
   html .index .s-block { margin-top: 1.25rem; }
   html .index .s-block--hero-slider:first-of-type { margin-top: 0; }
-  html.angel-theme .home-slider img { object-fit: cover !important; }
 }
 
 /* 12) أحجام النصوص مثل حلة ستور: صغيرة ورايقة */
@@ -382,5 +381,18 @@ html.angel-theme .s-block--slider-with-bg .slider-bg::before {
     display: block !important;
     font-size: clamp(9.5px, 3.3vw, 14px) !important;
     white-space: nowrap !important;
+  }
+}
+
+/* 17) بنر الواجهة: يظهر كامل بدون قص، والمكان محجوز بنفس مقاس الصورة (666×900) */
+html.angel-theme section.s-block--hero-slider.home-slider .swiper-slide img { object-fit: contain !important; }
+@media (max-width: 767px) {
+  html.angel-theme section.s-block--hero-slider .home-slider { --angel-banner-ratio-m: 666 / 900 !important; }
+}
+@media (min-width: 768px) {
+  /* حواف الصورة تذوب في خلفية الموقع (الصورة تاخذ 41.6% من عرض خانة 16:9) */
+  html.angel-theme section.s-block--hero-slider .swiper-slide img {
+    -webkit-mask-image: linear-gradient(to right, transparent 29.2%, #000 30.4%, #000 69.6%, transparent 70.8%);
+    mask-image: linear-gradient(to right, transparent 29.2%, #000 30.4%, #000 69.6%, transparent 70.8%);
   }
 }
