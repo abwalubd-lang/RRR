@@ -1,0 +1,67 @@
+/* دبلوماسي بلس - تنسيق ثيم ملاك (داكن)
+   يُلصق في: التصميم > ثيم ملاك > تخصيص CSS */
+
+/* 1) لون المتجر #050f2c يختفي على الخلفية الداكنة، فنستبدله داخل الثيم فقط */
+html:root.angel-theme {
+  --color-primary: #2f6fe0;
+  --color-primary-dark: #1f3a63;
+  --color-primary-light: #8ab4ff;
+  --color-primary-reverse: #ffffff;
+  --text-btn: #ffffff;
+  --dp-accent: #8ab4ff;
+  --dp-line: #26344d;
+}
+
+/* 2) العناوين والنصوص */
+.angel-theme.dark .s-block__title h2,
+.angel-theme.dark .s-slider-block__title h2,
+.angel-theme .dark .s-block__title h2,
+.angel-theme .angel-features .s-block__title h2.da-cp { color: #ffffff !important; }
+.angel-theme.dark .s-block__title p,
+.angel-theme.dark .s-slider-block__title p { color: var(--dark-text-sec); }
+.angel-theme .store-footer .footer-title,
+.angel-theme .store-footer h3,
+.angel-theme.dark .s-block--banners .banner-square h3,
+.angel-theme .s-block--faqs .faqs-list input:checked + div label,
+.angel-theme .angel-feature i { color: var(--dp-accent); }
+
+/* 3) بطاقة المنتج */
+.angel-theme .s-product-card-entry {
+  overflow: hidden;
+  transition: border-color .2s, transform .2s;
+}
+.angel-theme .s-product-card-entry .s-product-card-content-title,
+.angel-theme .s-product-card-entry .s-product-card-content-title a { color: #ffffff; }
+.angel-theme .s-product-card-entry .s-product-card-content-subtitle { color: var(--dark-text-sec); }
+.angel-theme .s-product-card-entry .s-product-card-price { color: var(--dp-accent); }
+.angel-theme .s-product-card-entry .s-product-card-sale-price .s-product-card-price { color: #ff7b7b; }
+.angel-theme .s-product-card-entry .s-product-card-price-before { color: #93a1b5; }
+
+/* 4) الأزرار: نفس تدرج ثيم عالي مع نص أبيض واضح */
+.angel-theme .s-button-primary,
+.angel-theme .s-button-primary-outline,
+.angel-theme .btn-primary,
+.angel-theme .btn--primary {
+  background: linear-gradient(180deg, #2b5cab, #1f3a63);
+  border-color: #2b5cab;
+  color: #ffffff;
+}
+
+/* 5) الأسئلة والإنجازات */
+.angel-theme .s-block--faqs .faqs-list__item { border: 1px solid var(--dp-line); }
+
+@media (hover: hover) {
+  .angel-theme .s-product-card-entry:hover { border-color: #2f6fe0 !important; transform: translateY(-3px); }
+  .angel-theme .s-button-primary:hover,
+  .angel-theme .btn-primary:hover { filter: brightness(1.15); }
+}
+
+/* 6) الجوال: مسافات أقرب، وصورة الواجهة تملأ العرض */
+@media (max-width: 767px) {
+  .index .s-block { margin-top: 1.25rem; }
+  .index .s-block--hero-slider:first-of-type { margin-top: 0; }
+  .index .s-block--hero-slider:first-of-type img { object-fit: cover; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .angel-theme .s-product-card-entry { transition: none; transform: none !important; }
+}
