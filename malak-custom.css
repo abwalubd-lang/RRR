@@ -1,87 +1,127 @@
-/* دبلوماسي بلس - تنسيق ثيم ملاك (داكن)
-   يُلصق في: التصميم > ثيم ملاك > تخصيص CSS */
+/* دبلوماسي بلس - ثيم ملاك بألوان ثيم عالي
+   يُلصق في: التصميم > ثيم ملاك > تخصيص CSS (بدل الكود القديم كاملاً) */
 
-/* 1) لون المتجر #050f2c يختفي على الخلفية الداكنة، فنستبدله داخل الثيم فقط */
+/* 1) ألوان عالي الداكنة كما هي في إعداداته */
 html:root.angel-theme {
-  --color-primary: #2f6fe0;
-  --color-primary-dark: #1f3a63;
-  --color-primary-light: #8ab4ff;
+  --dp-grad: linear-gradient(45deg, #000000, #1f3a63);
+  --dp-line: #333333;
+  --dp-red: #ef4444;
+  --color-primary: #1f3a63;
+  --color-primary-dark: #000000;
+  --color-primary-light: #1f3a63;
   --color-primary-reverse: #ffffff;
   --text-btn: #ffffff;
-  --dp-accent: #8ab4ff;
-  --dp-line: #26344d;
 }
 
-/* 2) العناوين والنصوص */
-.angel-theme.dark .s-block__title h2,
-.angel-theme.dark .s-slider-block__title h2,
-.angel-theme .dark .s-block__title h2,
-.angel-theme .angel-features .s-block__title h2.da-cp { color: #ffffff !important; }
-.angel-theme.dark .s-block__title p,
-.angel-theme.dark .s-slider-block__title p { color: var(--dark-text-sec); }
+/* 2) النصوص والأيقونات بيضاء بدون أزرق */
+.angel-theme .text-primary,
+.angel-theme .link--primary,
+.angel-theme .main-categoty a,
+.angel-theme .s-block__title h2,
+.angel-theme .s-slider-block__title h2,
+.angel-theme .angel-features h2.da-cp,
+.angel-theme .angel-feature i,
 .angel-theme .store-footer .footer-title,
 .angel-theme .store-footer h3,
-.angel-theme.dark .s-block--banners .banner-square h3,
+.angel-theme .s-block--banners .banner-square h3,
 .angel-theme .s-block--faqs .faqs-list input:checked + div label,
-.angel-theme .angel-feature i { color: var(--dp-accent); }
+.angel-theme .s-slider-block__title-nav button,
+.angel-theme .s-add-product-button-mini-checkout-content { color: #ffffff !important; }
 
-/* 3) بطاقة المنتج */
-.angel-theme .s-product-card-entry {
-  overflow: hidden;
-  transition: border-color .2s, transform .2s;
+/* 3) التدرج الأصلي 45 درجة: أسود إلى كحلي */
+.angel-theme .s-button-primary,
+.angel-theme .btn-primary,
+.angel-theme .btn--primary,
+.angel-theme .tabs__product .tab-trigger,
+.angel-theme .bottom-header,
+.angel-theme .s-block--faqs .faqs-list input:checked + div .open-badge {
+  background: var(--dp-grad) !important;
+  border-width: 0 !important;
+  color: #ffffff !important;
 }
-.angel-theme .s-product-card-entry .s-product-card-content-title,
-.angel-theme .s-product-card-entry .s-product-card-content-title a { color: #ffffff; }
-.angel-theme .s-product-card-entry .s-product-card-content-subtitle { color: var(--dark-text-sec); }
-.angel-theme .s-product-card-entry .s-product-card-price { color: var(--dp-accent); }
-.angel-theme .s-product-card-entry .s-product-card-sale-price .s-product-card-price { color: #ff7b7b; }
-.angel-theme .s-product-card-entry .s-product-card-price-before { color: #93a1b5; }
+.angel-theme .s-button-primary-outline,
+.angel-theme .btn--outline-primary,
+.angel-theme .s-add-product-button-mini-checkout button {
+  background: transparent !important;
+  border: 1px solid #ffffff !important;
+  color: #ffffff !important;
+}
 
-/* 4) الأزرار: نفس تدرج ثيم عالي مع نص أبيض واضح */
+/* زوايا الأزرار مثل عالي */
 .angel-theme .s-button-primary,
 .angel-theme .s-button-primary-outline,
-.angel-theme .btn-primary,
-.angel-theme .btn--primary {
-  background: linear-gradient(180deg, #2b5cab, #1f3a63);
-  border-color: #2b5cab;
-  color: #ffffff;
+.angel-theme .s-add-product-button-mini-checkout button,
+.angel-theme .btn--primary { border-radius: 0.8rem !important; }
+
+/* شريط الجوال السفلي */
+.angel-theme .bottom-header { border-radius: 1.5rem !important; opacity: 1; }
+.angel-theme body[class*="product"]:not(.index) .bottom-header { border-radius: 0 !important; }
+
+/* 4) بطاقة المنتج: سوداء، إطار رفيع، زوايا حادة */
+.angel-theme .s-product-card-entry {
+  background: #000000 !important;
+  border: 1px solid var(--dp-line) !important;
+  border-radius: 0 !important;
+}
+.angel-theme .s-product-card-entry .s-product-card-image,
+.angel-theme .s-product-card-entry .s-product-card-image img { border-radius: 0 !important; }
+.angel-theme .s-product-card-entry .s-product-card-content-title,
+.angel-theme .s-product-card-entry .s-product-card-content-title a { color: #ffffff; }
+.angel-theme .s-product-card-entry .s-product-card-content-subtitle { color: #ebebeb; font-size: 11px; }
+.angel-theme .s-product-card-entry .s-product-card-price { color: #ffffff; font-size: 16px; }
+.angel-theme .s-product-card-entry .s-product-card-sale-price .s-product-card-price { color: var(--dp-red); }
+.angel-theme .s-product-card-entry .s-product-card-price-before { color: #ffffff; }
+.angel-theme .s-product-card-entry .s-product-card-content-footer,
+.angel-theme .s-product-card-entry .s-button-primary { border-radius: 0.8rem !important; }
+.angel-theme .s-product-card-entry .s-button-primary { font-weight: 700; }
+
+/* 5) العناوين يمين مثل عالي، والإنجازات والأسئلة بالنص */
+.angel-theme .s-block--angel-products .s-block__title,
+.angel-theme .s-block--angel-products .s-block__title > div,
+.angel-theme .s-block--angel-products .s-slider-block__title,
+.angel-theme .s-block--angel-products .s-slider-block__title-right,
+.angel-theme .s-block--angel-products .s-slider-block__title-right > div,
+.angel-theme .s-block--angel-products h2,
+.angel-theme .s-block--angel-products h2 + p {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+  text-align: start !important;
+}
+.angel-theme .s-block--slider-with-bg h2,
+.angel-theme .s-block--slider-with-bg h2 + p,
+.angel-theme .s-block--banners .s-block__title h2 { text-align: center; }
+
+/* 6) الإنجازات: مربعات كحلية منفصلة */
+.angel-theme .angel-features { background: transparent !important; }
+.angel-theme .angel-feature {
+  background: #0c1626;
+  border-radius: 0.75rem;
+  padding: 1rem 0.25rem;
 }
 
-/* 5) الأسئلة والإنجازات */
-.angel-theme .s-block--faqs .faqs-list__item { border: 1px solid var(--dp-line); }
-
-@media (hover: hover) {
-  .angel-theme .s-product-card-entry:hover { border-color: #2f6fe0 !important; transform: translateY(-3px); }
-  .angel-theme .s-button-primary:hover,
-  .angel-theme .btn-primary:hover { filter: brightness(1.15); }
+/* 7) الأسئلة: كحلي بإطار أسود */
+.angel-theme .s-block--faqs .faqs-list__item {
+  background: #0c1626 !important;
+  border: 2px solid #000000 !important;
+  border-radius: 0.5rem;
 }
 
-/* 6) الجوال: مسافات أقرب، وصورة الواجهة تملأ العرض */
+/* 8) الفوتر: أيقونات بإطار أبيض */
+.angel-theme .store-footer .s-contacts-item,
+.angel-theme .store-footer .s-social-link a {
+  background: transparent !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 0.75rem !important;
+}
+.angel-theme .s-trust-badges-image { filter: brightness(0) invert(1); }
+
+/* 9) الثبات والمقاسات */
+.angel-theme .main-content salla-products-list { display: block; min-height: 100vh; }
 @media (max-width: 767px) {
   .index .s-block { margin-top: 1.25rem; }
   .index .s-block--hero-slider:first-of-type { margin-top: 0; }
-  .index .s-block--hero-slider:first-of-type img { object-fit: cover; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .angel-theme .s-product-card-entry { transition: none; transform: none !important; }
-}
-
-/* 7) إصلاحات بعد فحص الثيم على المتجر نفسه */
-/* نصوص زرقاء كانت ضعيفة الوضوح: اشترِ الآن، قراءة المزيد، روابط التصنيف */
-.angel-theme .link--primary,
-.angel-theme .btn--outline-primary,
-.angel-theme .main-categoty a,
-.angel-theme .s-add-product-button-mini-checkout-content,
-.angel-theme .s-add-product-button-mini-checkout button { color: var(--dp-accent) !important; }
-/* توسيط العناوين مثل بقية الأقسام */
-.angel-theme .s-block--banners .s-block__title,
-.angel-theme .s-block--banners .s-block__title h2,
-.angel-theme .s-block--slider-with-bg h2,
-.angel-theme .s-block--slider-with-bg h2 + p { text-align: center; }
-/* شعار وثيقة العمل الحر أسود على خلفية سوداء */
-.angel-theme .s-trust-badges-image { filter: brightness(0) invert(1); }
-/* حجز مكان المنتجات في صفحة التصنيف حتى لا يقفز الفوتر وقت التحميل */
-.angel-theme .main-content salla-products-list { display: block; min-height: 100vh; }
-@media (max-width: 767px) {
   .angel-theme .home-slider img { object-fit: cover !important; }
 }
