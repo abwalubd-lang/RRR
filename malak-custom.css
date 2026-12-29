@@ -375,3 +375,12 @@ html.angel-theme .s-block--slider-with-bg .slider-bg::before {
     rgba(7, 11, 20, 0.6) 50%,
     #070b14 100%) !important;
 }
+
+/* 16) وصف "الأكثر طلباً" في سطر واحد على كل الجوالات */
+@media (max-width: 767px) {
+  html.angel-theme section.s-block.s-block--slider-with-bg h2 + p {
+    display: block !important;
+    font-size: clamp(9.5px, 3.3vw, 14px) !important;
+    white-space: nowrap !important;
+  }
+}
