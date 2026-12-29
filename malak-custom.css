@@ -364,3 +364,14 @@ html.angel-theme .s-product-card-entry .s-product-card-content-subtitle {
   text-overflow: ellipsis !important;
 }
 html.angel-theme .s-product-card-entry .s-product-card-content-main { min-width: 0; max-width: 100%; }
+
+/* 15) قسم "الأكثر طلباً": نفس لون خلفية الموقع، والصورة تذوب فيه بدون حد فاصل */
+html.angel-theme .s-block--slider-with-bg { background: #070b14 !important; }
+html.angel-theme .s-block--slider-with-bg .slider-bg::before {
+  opacity: 1 !important;
+  background: linear-gradient(to bottom,
+    #070b14 0%,
+    rgba(7, 11, 20, 0.6) 25%,
+    rgba(7, 11, 20, 0.6) 50%,
+    #070b14 100%) !important;
+}
