@@ -396,3 +396,148 @@ html.angel-theme section.s-block--hero-slider.home-slider .swiper-slide img { ob
     mask-image: linear-gradient(to right, transparent 29.2%, #000 30.4%, #000 69.6%, transparent 70.8%);
   }
 }
+
+/* 18) صفحة الصيانة: بألوان المتجر وعداد تنازلي واضح */
+html.angel-theme body.angel-maintenance-mode {
+  --am-bg: #070b14;
+  --am-surface: rgba(7, 11, 20, 0.82);
+  --am-border: #24344f;
+  --am-text: #ffffff;
+  --am-muted: #c3c9d4;
+  --am-faint: #9aa3b2;
+  --am-radius: 0px;
+  --color-bg1: #070b14;
+  --color-bg2: #0c1626;
+  --color1: 31, 58, 99;
+  --color2: 31, 58, 99;
+  --color3: 44, 82, 138;
+  --color4: 12, 22, 38;
+  --color5: 31, 58, 99;
+  --color-interactive: 31, 58, 99;
+}
+.angel-maintenance-mode .angle-maintenance { min-height: 100svh; padding: 20px 14px; }
+.angel-maintenance-mode .angle-maintenance__container {
+  max-width: 680px;
+  padding: 40px 36px 24px;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+.angel-maintenance-mode .angle-maintenance__container::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #4d84d1, #ffffff, #4d84d1, transparent);
+}
+.angel-maintenance-mode .angle-maintenance__header { gap: 12px; margin-bottom: 20px; }
+.angel-maintenance-mode .angle-maintenance__logo {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px #24344f, 0 0 40px rgba(77, 132, 209, 0.45);
+}
+.angel-maintenance-mode .angle-maintenance__store { color: #ffffff; font-size: 15px; margin: 0; }
+.angel-maintenance-mode .angle-maintenance__title {
+  color: #ffffff !important;
+  font-size: 34px;
+  line-height: 1.35;
+  margin: 0 0 12px;
+}
+.angel-maintenance-mode .angle-maintenance__desc {
+  max-width: 460px;
+  margin: 0 auto;
+  font-size: 15px;
+  line-height: 1.9;
+  text-wrap: balance;
+}
+.angel-maintenance-mode .angle-maintenance__countdown { margin: 28px 0 8px; }
+.angel-maintenance-mode .angle-maintenance__countdown h3 {
+  color: #ffffff !important;
+  font-size: 15px;
+  margin: 0 0 14px;
+}
+.angel-maintenance-mode .angle-maintenance__countdown_container { height: auto; }
+.angel-maintenance-mode salla-count-down { display: block; width: 100%; }
+.angel-maintenance-mode salla-count-down .s-count-down-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 480px;
+  min-height: 0;
+  margin: 0 auto;
+}
+.angel-maintenance-mode salla-count-down .s-count-down-item {
+  width: auto;
+  height: 104px;
+  border: 1px solid #2c4a78;
+  border-radius: 0;
+  background: linear-gradient(45deg, #000000, #1f3a63);
+}
+.angel-maintenance-mode salla-count-down .s-count-down-item::before,
+.angel-maintenance-mode salla-count-down .s-count-down-item::after { display: none !important; }
+.angel-maintenance-mode salla-count-down .s-count-down-item-value {
+  color: #ffffff;
+  font-size: 40px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.angel-maintenance-mode salla-count-down .s-count-down-item-label {
+  color: #c3c9d4;
+  font-size: 13px;
+  margin-top: 10px;
+  opacity: 1;
+}
+/* بعد انتهاء الوقت: رسالة مناسبة بدل "انتهى العرض" */
+.angel-maintenance-mode .s-count-down-ended > .s-count-down-list { display: none; }
+.angel-maintenance-mode .s-count-down-ended .s-count-down-end-text {
+  display: block;
+  position: static;
+  transform: none;
+  width: auto;
+  padding: 0;
+  background: none;
+  font-size: 0;
+  text-align: center;
+}
+.angel-maintenance-mode .s-count-down-ended .s-count-down-end-text::after {
+  content: "وصلنا للموعد، نجهّز اللمسات الأخيرة. حدّث الصفحة بعد شوي";
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.angel-maintenance-mode salla-contacts { margin-top: 28px; }
+.angel-maintenance-mode salla-contacts .s-contacts-title { color: #ffffff !important; font-size: 15px; }
+.angel-maintenance-mode salla-contacts .s-contacts-item,
+.angel-maintenance-mode .angle-maintenance__footer .s-social-link {
+  border: 1px solid #ffffff !important;
+  border-radius: 12px;
+  background: transparent !important;
+}
+.angel-maintenance-mode .angle-maintenance__footer .s-social-link { width: 44px; height: 44px; }
+.angel-maintenance-mode .angle-maintenance__footer .s-social-link a {
+  width: 44px;
+  height: 44px;
+  border: 0 !important;
+  background: transparent !important;
+}
+.angel-maintenance-mode .angle-maintenance__footer .s-social-icon svg { width: 20px; height: 20px; fill: #ffffff; }
+.angel-maintenance-mode .angle-maintenance__footer small {
+  order: 2;
+  color: #9aa3b2;
+  font-family: var(--font-secondary);
+}
+@media (max-width: 480px) {
+  .angel-maintenance-mode .angle-maintenance__container { padding: 32px 16px 20px; }
+  .angel-maintenance-mode .angle-maintenance__title { font-size: 27px; }
+  .angel-maintenance-mode .angle-maintenance__desc { font-size: 14px; }
+  .angel-maintenance-mode salla-count-down .s-count-down-list { gap: 8px; }
+  .angel-maintenance-mode salla-count-down .s-count-down-item { height: 88px; }
+  .angel-maintenance-mode salla-count-down .s-count-down-item-value { font-size: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .angel-maintenance-mode .angle-maintenance__gradient-bg * { animation: none !important; }
+}
+.angel-maintenance-mode salla-contacts .s-contacts-item { width: 52px; padding: 0; justify-content: center; }
+.angel-maintenance-mode salla-contacts .s-contacts-item .unicode { display: none; }
