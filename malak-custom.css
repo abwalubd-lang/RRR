@@ -65,3 +65,23 @@ html:root.angel-theme {
 @media (prefers-reduced-motion: reduce) {
   .angel-theme .s-product-card-entry { transition: none; transform: none !important; }
 }
+
+/* 7) إصلاحات بعد فحص الثيم على المتجر نفسه */
+/* نصوص زرقاء كانت ضعيفة الوضوح: اشترِ الآن، قراءة المزيد، روابط التصنيف */
+.angel-theme .link--primary,
+.angel-theme .btn--outline-primary,
+.angel-theme .main-categoty a,
+.angel-theme .s-add-product-button-mini-checkout-content,
+.angel-theme .s-add-product-button-mini-checkout button { color: var(--dp-accent) !important; }
+/* توسيط العناوين مثل بقية الأقسام */
+.angel-theme .s-block--banners .s-block__title,
+.angel-theme .s-block--banners .s-block__title h2,
+.angel-theme .s-block--slider-with-bg h2,
+.angel-theme .s-block--slider-with-bg h2 + p { text-align: center; }
+/* شعار وثيقة العمل الحر أسود على خلفية سوداء */
+.angel-theme .s-trust-badges-image { filter: brightness(0) invert(1); }
+/* حجز مكان المنتجات في صفحة التصنيف حتى لا يقفز الفوتر وقت التحميل */
+.angel-theme .main-content salla-products-list { display: block; min-height: 100vh; }
+@media (max-width: 767px) {
+  .angel-theme .home-slider img { object-fit: cover !important; }
+}
