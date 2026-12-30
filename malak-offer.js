@@ -121,4 +121,107 @@
   function arm() { setTimeout(open, Math.max(0, start + DELAY - Date.now())); }
   if (document.body) arm(); else document.addEventListener('DOMContentLoaded', arm);
 })();
+;(function () {
+  if (window.__dpFields) return;
+  window.__dpFields = 1;
+  var TEMP = /با?س\s*(?:وو?رد\s*)?(?:ال)?م[ؤو]قت|الباس\s*الم[ؤو]قت/;
+  var CODE = /رمز\s*(?:ال)?[اأ]فتار/;
+  var SIZE = 12;
+  var css = document.createElement('style');
+  css.textContent = '.dp-note{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:13px;line-height:1.6;color:#b3b9c4}.dp-note b{font-weight:700;direction:ltr;flex:none}.dp-note.bad{color:#ff7b7b}.dp-note.ok{color:#fff}.dp-bad{border-color:#ef4444!important}.dp-ok{border-color:#5b87c5!important}';
+  document.head.appendChild(css);
+
+  function kind(el) {
+    if (!el || !el.matches || !el.matches('input[type="text"],textarea')) return '';
+    var box = el.closest('.s-product-options-option');
+    if (!box) return '';
+    if (el.__dpKind) return el.__dpKind;
+    var label = box.querySelector('label');
+    var text = (label ? label.textContent : box.textContent).replace(/[\u064B-\u0652\u0640]/g, '').replace(/\s+/g, ' ');
+    return (el.__dpKind = TEMP.test(text) ? 'temp' : CODE.test(text) ? 'code' : 'none');
+  }
+  function clean(v) { return v.replace(/[\s\u200B-\u200F\u202A-\u202E\u2060\u2066-\u2069\uFEFF]/g, ''); }
+  function fields(root) {
+    return [].filter.call(root.querySelectorAll('.s-product-options-option input[type="text"],.s-product-options-option textarea'), function (el) {
+      var k = kind(el);
+      return (k === 'temp' || k === 'code') && !el.disabled;
+    });
+  }
+  function check(el) {
+    var k = kind(el), v = clean(el.value), n = Array.from(v).length;
+    if (k === 'code') {
+      if (!v) return { empty: 1, text: 'انسخ رمز الأفتار كامل، ولازم يكون فيه PSNA' };
+      return /psna/i.test(v) ? { ok: 1, text: 'الرمز مقبول' } : { text: 'الرمز غير صحيح، لازم يكون فيه PSNA' };
+    }
+    var count = n + ' / ' + SIZE;
+    if (!n) return { empty: 1, text: 'الباس المؤقت ' + SIZE + ' رمز بالضبط', count: count };
+    if (/[\u0600-\u06FF]/.test(v)) return { text: 'اكتب الباس المؤقت بالإنجليزي مثل ما ظهر لك', count: count };
+    if (n < SIZE) return { text: 'ناقص ' + (SIZE - n) + '، لازم ' + SIZE + ' رمز', count: count };
+    if (n > SIZE) return { text: 'زايد ' + (n - SIZE) + '، لازم ' + SIZE + ' رمز', count: count };
+    var root = el.closest('form') || el.closest('salla-product-options');
+    var list = root ? fields(root) : [];
+    for (var i = 0; i < list.length && list[i] !== el; i++) {
+      if (kind(list[i]) === 'temp' && clean(list[i].value) === v) return { text: 'هذا نفس الباس الأول، حط باس مؤقت مختلف', count: count };
+    }
+    return { ok: 1, text: 'الباس مكتمل', count: count };
+  }
+  function show(el, strict) {
+    var r = check(el), box = el.closest('.s-product-options-option');
+    var note = box.querySelector('.dp-note');
+    if (!note) {
+      note = document.createElement('div');
+      note.className = 'dp-note';
+      note.setAttribute('aria-live', 'polite');
+      note.appendChild(document.createElement('span'));
+      note.appendChild(document.createElement('b'));
+      el.insertAdjacentElement('afterend', note);
+    }
+    var bad = !r.ok && strict;
+    note.firstChild.textContent = r.text;
+    note.lastChild.textContent = r.count || '';
+    note.className = 'dp-note' + (r.ok ? ' ok' : bad ? ' bad' : '');
+    el.classList.toggle('dp-ok', !!r.ok);
+    el.classList.toggle('dp-bad', !!bad);
+    el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+    return !!r.ok;
+  }
+  function active(el) { var k = kind(el); return k === 'temp' || k === 'code'; }
+
+  document.addEventListener('focusin', function (e) { if (active(e.target)) show(e.target, e.target.classList.contains('dp-bad')); });
+  document.addEventListener('input', function (e) {
+    var el = e.target;
+    if (!active(el)) return;
+    var over = kind(el) === 'temp' && Array.from(clean(el.value)).length > SIZE;
+    show(el, over || el.classList.contains('dp-bad'));
+  });
+  document.addEventListener('focusout', function (e) { if (active(e.target)) { tidy(e.target); show(e.target, !!clean(e.target.value)); } });
+  function tidy(el) {
+    var v = kind(el) === 'temp' ? clean(el.value) : el.value.trim();
+    if (v !== el.value) el.value = v;
+  }
+
+  function stop(e, root) {
+    var first = null;
+    fields(root).forEach(function (el) {
+      if (!el.required && !clean(el.value)) return;
+      tidy(el);
+      if (!show(el, true) && !first) first = el;
+    });
+    if (!first) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    first.focus({ preventScroll: true });
+    first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  document.addEventListener('submit', function (e) { if (e.target.querySelectorAll) stop(e, e.target); }, true);
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t.closest) return;
+    var buy = t.closest('salla-add-product-button,salla-quick-buy,salla-mini-checkout-widget,.s-fast-checkout-button,button[type="submit"]');
+    if (!buy) return;
+    var form = buy.closest('form');
+    if (!form && buy.closest('.sticky-product-bar')) form = document.querySelector('form.product-form');
+    if (form) stop(e, form);
+  }, true);
+})();
 //
