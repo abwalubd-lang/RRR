@@ -65,8 +65,8 @@
       '<div class="box" role="dialog" aria-modal="true" aria-labelledby="t" tabindex="-1">' +
       '<img class="pic" alt="" src="' + IMG + '">' +
       '<button class="x" type="button" aria-label="إغلاق"><svg viewBox="0 0 16 16" fill="none" stroke="#0c1626" stroke-width="1.6"><path d="M2 2l12 12M14 2L2 14"/></svg></button>' +
-      '<div class="txt"><h2 id="t">خصم 10%، وتستاهل أكثر</h2>' +
-      '<p class="sub">على طلبك من 70 ريال وفوق</p>' +
+      '<div class="txt"><h2 id="t">10% من طلبك علينا</h2>' +
+      '<p class="sub">للطلبات من 70 ريال وفوق</p>' +
       '<p class="code">' + CODE + '</p>' +
       '<button class="go" type="button">انسخ الكود</button>' +
       '<button class="no" type="button">إغلاق</button>' +
