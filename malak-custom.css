@@ -712,11 +712,13 @@ html .product-single .main-content .product-save {
 }
 html .product-single .main-content .product-save > span { background: none; border: 0; height: auto; padding: 0; font-size: 12px; font-weight: 700; line-height: 1rem; }
 html .product-single .main-content .product-save > span:first-child { display: none; }
-html .product-single .main-content .product-save > .money-save { font-size: 0; }
+html .product-single .main-content .product-save { width: 2rem; height: 2rem; padding: 0; display: flex; align-items: center; justify-content: center; }
+html .product-single .main-content .product-save > .money-save { font-size: 0; line-height: 0; }
 html .product-single .main-content .product-save > .money-save > * { display: none; }
-html .product-single .main-content .product-save > .money-save::before { content: "\066A"; display: block; font-size: 18px; font-weight: 700; line-height: 1.75rem; }
-html .s-product-card-discount .off-ratio { font-size: 0; }
-html .s-product-card-discount .off-ratio::before { content: "\066A"; display: block; font-size: 18px; font-weight: 700; line-height: 1.75rem; }
+html .product-single .main-content .product-save > .money-save::before { content: "\066A"; display: block; font-size: 18px; font-weight: 700; line-height: 1.5rem; }
+html .s-product-card-discount { width: 2rem; height: 2rem; padding: 0; justify-content: center; }
+html .s-product-card-discount .off-ratio { font-size: 0; line-height: 0; }
+html .s-product-card-discount .off-ratio::before { content: "\066A"; display: block; font-size: 18px; font-weight: 700; line-height: 1.5rem; }
 @media (min-width: 768px) {
   html .product-single .main-content .product-save { left: auto; right: 0.5rem; }
   html .product-single .sidebar:has(+ .main-content .product-save) { position: relative; top: 0; }

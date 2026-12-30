@@ -151,7 +151,8 @@
     var k = kind(el), v = clean(el.value), n = Array.from(v).length;
     if (k === 'code') {
       if (!v) return { empty: 1, text: 'انسخ رمز الأفتار كامل، ولازم يكون فيه PSNA' };
-      return /psna/i.test(v) ? { ok: 1, text: 'الرمز مقبول' } : { text: 'الرمز غير صحيح، لازم يكون فيه PSNA' };
+      if (/PSNA[_-]?[0-9A-F]{40}(?![0-9A-F])/i.test(v)) return { ok: 1, text: 'الرمز مقبول' };
+      return { text: /psna/i.test(v) ? 'الرمز ناقص أو فيه غلط، انسخه كامل من صفحة الأفتارات' : 'الرمز غير صحيح، لازم يكون فيه PSNA' };
     }
     var count = n + ' / ' + SIZE;
     if (!n) return { empty: 1, text: 'الباس المؤقت ' + SIZE + ' رمز بالضبط', count: count };
