@@ -19,22 +19,22 @@
 
   var css = ':host{position:fixed;inset:0;z-index:2147483000;display:block;direction:rtl}' +
     '*{box-sizing:border-box;margin:0;padding:0;font-family:inherit}' +
-    '.bg{position:absolute;inset:0;background:rgba(3,6,12,.82);opacity:0;transition:opacity .3s ease}' +
+    '.bg{position:absolute;inset:0;background:rgba(7,11,20,.8);opacity:0;transition:opacity .3s ease}' +
     '.wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;pointer-events:none}' +
-    '.box{position:relative;width:100%;max-width:400px;margin:auto;background:#080e1a;color:#fff;text-align:center;pointer-events:auto;box-shadow:0 0 0 1px #24344f;opacity:0;transform:translateY(18px);transition:opacity .35s ease,transform .35s ease;outline:0}' +
+    '.box{position:relative;width:100%;max-width:400px;margin:auto;background:#fff;color:#0c1626;text-align:center;pointer-events:auto;opacity:0;transform:translateY(18px);transition:opacity .35s ease,transform .35s ease;outline:0}' +
     '.on .bg{opacity:1}.on .box{opacity:1;transform:none}' +
     '.pic{display:block;width:100%;aspect-ratio:1/1;max-height:46vh;max-height:46svh;object-fit:cover;object-position:50% 15%;background:#1b1d1a}' +
     '.x{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.94);cursor:pointer;display:flex;align-items:center;justify-content:center}' +
     '.x svg{width:16px;height:16px;display:block}' +
-    '.txt{position:relative;padding:22px 22px 14px;background:linear-gradient(to bottom,#0d1a2f,#0a1322 60%,#080e1a)}.txt:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#4d84d1,#fff,#4d84d1,transparent)}' +
+    '.txt{padding:24px 22px 14px}' +
     'h2{font-size:25px;line-height:1.35;font-weight:700}' +
-    '.sub{margin-top:4px;font-size:15px;line-height:1.6;color:#c9d1de}' +
-    '.code{margin-top:14px;font-size:22px;line-height:1.2;font-weight:700;letter-spacing:.14em;direction:ltr;-webkit-user-select:all;user-select:all}' +
-    '.go{display:block;width:100%;min-height:52px;margin-top:14px;border:1px solid #4d84d1;border-radius:4px;background:linear-gradient(45deg,#000,#1f3a63);color:#fff;font-size:17px;font-weight:700;cursor:pointer;transition:border-color .2s ease}' +
-    '.go.ok{background:#fff;color:#070b14;border-color:#fff}' +
-    '@media(hover:hover){.go:hover{border-color:#fff}}' +
-    '.no{display:inline-block;min-height:40px;margin-top:8px;padding:0 14px;border:0;background:none;color:#c9d1de;font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}' +
-    'button:focus-visible{outline:2px solid #4d84d1;outline-offset:2px}' +
+    '.sub{margin-top:4px;font-size:15px;line-height:1.6;color:#4a5568}' +
+    '.code{margin-top:14px;font-size:22px;line-height:1.2;font-weight:700;letter-spacing:.06em;color:#1f3a63;direction:ltr;-webkit-user-select:all;user-select:all}' +
+    '.go{display:block;width:100%;min-height:52px;margin-top:14px;border:1px solid #1f3a63;border-radius:4px;background:#1f3a63;color:#fff;font-size:17px;font-weight:700;cursor:pointer;transition:background .2s ease}' +
+    '.go.ok{background:#fff;color:#1f3a63}' +
+    '@media(hover:hover){.go:hover{background:#0c1626}.go.ok:hover{background:#fff}}' +
+    '.no{display:inline-block;min-height:40px;margin-top:8px;padding:0 14px;border:0;background:none;color:#0c1626;font-size:14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}' +
+    'button:focus-visible{outline:2px solid #1f3a63;outline-offset:2px}' +
     '@media(prefers-reduced-motion:reduce){.bg,.box{transition:none}}';
 
   function copy(done) {
@@ -64,7 +64,7 @@
       '<div class="all"><div class="bg"></div><div class="wrap">' +
       '<div class="box" role="dialog" aria-modal="true" aria-labelledby="t" tabindex="-1">' +
       '<img class="pic" alt="" src="' + IMG + '">' +
-      '<button class="x" type="button" aria-label="إغلاق"><svg viewBox="0 0 16 16" fill="none" stroke="#0a0a0a" stroke-width="1.6"><path d="M2 2l12 12M14 2L2 14"/></svg></button>' +
+      '<button class="x" type="button" aria-label="إغلاق"><svg viewBox="0 0 16 16" fill="none" stroke="#0c1626" stroke-width="1.6"><path d="M2 2l12 12M14 2L2 14"/></svg></button>' +
       '<div class="txt"><h2 id="t">خصم 10%، وتستاهل أكثر</h2>' +
       '<p class="sub">على طلبك من 70 ريال وفوق</p>' +
       '<p class="code">' + CODE + '</p>' +
