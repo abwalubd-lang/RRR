@@ -1,4 +1,4 @@
-(function () {
+/**/(function () {
   if (window.__dpOffer) return;
   window.__dpOffer = true;
 
@@ -121,3 +121,4 @@
   function arm() { setTimeout(open, Math.max(0, start + DELAY - Date.now())); }
   if (document.body) arm(); else document.addEventListener('DOMContentLoaded', arm);
 })();
+//
