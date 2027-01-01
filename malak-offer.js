@@ -339,7 +339,7 @@
     var shown = Math.max.apply(null, prices.map(function (e) { return num(e.textContent); })), text = '';
     if (root.__dpBase === undefined || (tiny(shown, cur) && shown > root.__dpBase)) root.__dpBase = shown;
     var base = root.__dpBase, low = tiny(base, cur) ? lowest(options) : 0, pack = low > 0;
-    if (!form.checkValidity() || (pack && tiny(shown, cur))) {
+    if (form.querySelector(':invalid') || (pack && tiny(shown, cur))) {
       var map = {}, picked = [], sum = 0, open = false, rest = 0;
       options.forEach(function (o) { (o.details || []).forEach(function (d) { map[d.id] = { o: o, p: +d.additional_price || 0 }; }); });
       var done = {};
