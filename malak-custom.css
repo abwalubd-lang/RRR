@@ -622,7 +622,7 @@ html .product-single [id^="product-"]:has(> .main-content) { position: relative;
 
 html.angel-theme .header-inner .navbar-brand img { transform: scale(1.4); }
 
-html.angel-theme body:not(.angel-maintenance-mode) { position: relative; background-color: #070b14 !important; }
+html.angel-theme body:not(.angel-maintenance-mode) { position: relative; }
 html.angel-theme body:not(.angel-maintenance-mode)::before {
   content: "";
   position: absolute;
@@ -769,7 +769,7 @@ html.angel-theme .s-product-card-entry :is(.s-product-card-price, .s-product-car
 html.angel-theme .s-product-card-entry .s-product-card-sale-price { gap: 0.5rem; }
 html .s-product-card-discount,
 html.angel-theme { background-color: #000000 !important; }
-html.angel-theme body { isolation: isolate; background: linear-gradient(#000000, #000000) 0 100% / 100% 100px no-repeat #070b14 !important; }
+html.angel-theme body:not(.angel-maintenance-mode) { isolation: isolate; background: linear-gradient(#000000, #000000) 0 100% / 100% 100px no-repeat, linear-gradient(#070b14, #070b14) #000000 !important; }
 html.angel-theme .store-footer :is(.s-contacts-item, .s-social-link a) { background: #14161b !important; }
 @media (hover: hover) {
   html.angel-theme .store-footer :is(.s-contacts-item, .s-social-link a):hover { background: #262a33 !important; }
