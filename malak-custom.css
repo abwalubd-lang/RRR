@@ -847,3 +847,5 @@ html.angel-theme .store-footer .footer-profile p.ql-direction-rtl::before { cont
 html header .s-cart-summary-content .s-cart-summary-total { display: none !important; }
 html.angel-theme .s-product-card-entry .s-product-card-price,
 html.angel-theme .s-product-card-entry .s-product-card-price-before { font-size: 14px; }
+html.angel-theme .s-product-card-entry .s-product-card-price::before,
+html.angel-theme .s-product-card-entry .s-product-card-price.dp-price .sicon-sar { font-size: 14px !important; }
