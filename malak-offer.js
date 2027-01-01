@@ -388,17 +388,36 @@
   if (window.__dpSold) return;
   window.__dpSold = 1;
   var extra = { 533588123: 644, 1041039985: 141 };
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function put(e, v) { e.dpText = String(v); e.textContent = e.dpText; }
+  function count(e, total) {
+    var t0 = 0, time = Math.min(1600, 500 + total * 2);
+    (function step(now) {
+      if (e.dpTotal !== total) return;
+      if (!t0) t0 = now || performance.now();
+      var k = Math.min(1, Math.max(0, ((now || t0) - t0) / time));
+      put(e, k < 1 ? Math.round(total * (1 - Math.pow(1 - k, 3))) : total);
+      if (k < 1) requestAnimationFrame(step);
+    })();
+  }
   function run() {
-    var m = decodeURIComponent(location.pathname).match(/\/p(\d+)/), add = m && extra[m[1]];
-    if (!add) return;
+    var m = decodeURIComponent(location.pathname).match(/\/p(\d+)/);
+    if (!m) return;
+    var add = extra[m[1]] || 0;
     document.querySelectorAll('.sold-count').forEach(function (e) {
       if (e.closest('.s-product-card-entry')) return;
       var t = e.textContent.trim();
-      if (t === e.dpText) return;
-      var n = parseInt(t.replace(/[^0-9]/g, ''), 10);
-      if (isNaN(n)) return;
-      e.dpText = String(n + add);
-      e.textContent = e.dpText;
+      if (t === e.dpText || !/^[0-9][0-9,]*$/.test(t)) return;
+      var total = parseInt(t.replace(/,/g, ''), 10) + add, first = e.dpTotal === undefined;
+      e.dpTotal = total;
+      if (!first || calm || !window.IntersectionObserver) return put(e, total);
+      put(e, 0);
+      var io = new IntersectionObserver(function (r) {
+        if (!r.some(function (x) { return x.isIntersecting; })) return;
+        io.disconnect();
+        count(e, e.dpTotal);
+      }, { threshold: 0.6 });
+      io.observe(e);
     });
   }
   function start() {
