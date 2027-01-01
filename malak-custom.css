@@ -872,3 +872,7 @@ html.angel-theme .mobile-menu .mobile-menu-slider::after {
   opacity: 1;
   background: linear-gradient(90deg, transparent 18.75%, rgba(255, 255, 255, 0.34) 0 81.25%, transparent 0) 0 0 / 16px 2px round;
 }
+
+html.angel-theme .store-header :is(.main-nav-container, .header-inner, .header-container, .header-container > .flex) { height: 80px !important; min-height: 80px; }
+html.angel-theme .header-inner .navbar-brand img { transform: scale(1.72); }
+html.angel-theme .store-header :is(.mburger > i, .search-btn > i, .s-cart-summary-icon svg, salla-user-menu :is(svg, [class*="sicon"])) { transform: scale(1.12); }
