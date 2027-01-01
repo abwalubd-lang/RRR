@@ -787,3 +787,38 @@ html.angel-theme .store-footer .to-top a::before {
 @media (min-width: 1024px) {
   html.angel-theme .store-footer .to-top a::before { width: 250px; }
 }
+
+html.angel-theme .store-footer .footer-social::before,
+html.angel-theme .store-footer salla-contacts h3 { color: #ffffff; font-size: 17px !important; font-weight: 700 !important; line-height: 1.6; text-align: center; }
+html.angel-theme .store-footer .footer-social::before { content: "خلّك قريب منا"; }
+html.angel-theme .store-footer .footer-social::after { content: "تابع جديد خدماتنا وعروضنا"; }
+html.angel-theme .store-footer salla-contacts h3::after { content: "عندك سؤال؟ حنا حاضرين"; display: block; }
+html.angel-theme .store-footer .footer-social::after,
+html.angel-theme .store-footer salla-contacts h3::after { color: #c9d1de; font-size: 14px !important; font-weight: 400 !important; line-height: 1.7; text-align: center; }
+@media (max-width: 1023.98px) {
+  html.angel-theme .store-footer__inner > .container { column-gap: 0.75rem; }
+  html.angel-theme .store-footer__inner > .container::after { display: none; }
+  html.angel-theme .store-footer :is(.footer-social, .footer-middle > div:has(> salla-contacts), salla-contacts, .s-contacts-list) { display: contents !important; }
+  html.angel-theme .store-footer .footer-social::before { order: 2; flex: 0 0 100%; }
+  html.angel-theme .store-footer .footer-social::after { order: 3; flex: 0 0 100%; margin-top: -1.75rem; }
+  html.angel-theme .store-footer salla-social { order: 4; margin-top: -0.875rem; }
+  html.angel-theme .store-footer .s-contacts-list > div:has(a[href*="t.me"]) { order: 5; margin-top: -0.875rem; }
+  html.angel-theme .store-footer .footer-profile { order: 6; }
+  html.angel-theme .store-footer .footer-middle > div:has(> .menu-list) { order: 7; }
+  html.angel-theme .store-footer salla-contacts h3 { order: 8; flex: 0 0 100%; margin: 0; }
+  html.angel-theme .store-footer .s-contacts-list > div:not(:has(a[href*="t.me"])) { order: 9; margin-top: -0.875rem; }
+  html.angel-theme .store-footer .footer-images { order: 10; }
+  html.angel-theme .store-footer .sbc-certificate { order: 11; flex: 0 0 100%; }
+  html.angel-theme .store-footer .footer-vat { order: 12; }
+  html.angel-theme .store-footer salla-payments { order: 13; }
+  html.angel-theme .store-footer .copyrights { order: 14; }
+}
+@media (min-width: 1024px) {
+  html.angel-theme .store-footer__inner > .container { position: relative; }
+  html.angel-theme .store-footer .footer-social { order: 1; flex: 0 0 100%; align-items: center; margin: 0 0 1rem; }
+  html.angel-theme .store-footer .footer-social::after { order: 1; margin-bottom: 0.875rem; }
+  html.angel-theme .store-footer salla-social { order: 2; transform: translateX(30px); }
+  html.angel-theme .store-footer .s-contacts-list > div:has(a[href*="t.me"]) { position: absolute; top: 158px; left: calc(50% - 54px); }
+  html.angel-theme .store-footer salla-contacts h3 { text-align: start; }
+  html.angel-theme .store-footer salla-contacts h3::after { text-align: start; }
+}
