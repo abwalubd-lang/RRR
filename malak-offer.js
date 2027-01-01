@@ -384,4 +384,29 @@
   }
   start();
 })();
+(function () {
+  if (window.__dpSold) return;
+  window.__dpSold = 1;
+  var extra = { 533588123: 644, 1041039985: 141 };
+  function run() {
+    var m = decodeURIComponent(location.pathname).match(/\/p(\d+)/), add = m && extra[m[1]];
+    if (!add) return;
+    document.querySelectorAll('.sold-count').forEach(function (e) {
+      if (e.closest('.s-product-card-entry')) return;
+      var t = e.textContent.trim();
+      if (t === e.dpText) return;
+      var n = parseInt(t.replace(/[^0-9]/g, ''), 10);
+      if (isNaN(n)) return;
+      e.dpText = (n + add).toLocaleString('en-US');
+      e.textContent = e.dpText;
+      var a = e.closest('.details__action'), l = a && a.parentNode.querySelector('.details__title span');
+      if (l) l.textContent = 'مرات الشراء بكل قنواتنا';
+    });
+  }
+  function start() {
+    run();
+    new MutationObserver(run).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
 //
