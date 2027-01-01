@@ -397,10 +397,8 @@
       if (t === e.dpText) return;
       var n = parseInt(t.replace(/[^0-9]/g, ''), 10);
       if (isNaN(n)) return;
-      e.dpText = (n + add).toLocaleString('en-US');
+      e.dpText = String(n + add);
       e.textContent = e.dpText;
-      var a = e.closest('.details__action'), l = a && a.parentNode.querySelector('.details__title span');
-      if (l) l.textContent = 'مرات الشراء بكل قنواتنا';
     });
   }
   function start() {
