@@ -388,10 +388,19 @@
   if (window.__dpSold) return;
   window.__dpSold = 1;
   var extra = { 533588123: 644, 1041039985: 141 };
-  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function covered() {
+    var l = document.getElementById('preloader');
+    if (!l || !l.getClientRects().length) return false;
+    var c = getComputedStyle(l);
+    return c.visibility !== 'hidden' && parseFloat(c.opacity) > 0.05;
+  }
+  function seen(e) {
+    var b = e.getBoundingClientRect();
+    return b.height > 0 && b.top > 60 && b.bottom < innerHeight - 10;
+  }
   function put(e, v) { e.dpText = String(v); e.textContent = e.dpText; }
   function count(e, total) {
-    var t0 = 0, time = Math.min(1600, 500 + total * 2);
+    var t0 = 0, time = Math.min(2200, 900 + total * 2);
     (function step(now) {
       if (e.dpTotal !== total) return;
       if (!t0) t0 = now || performance.now();
@@ -410,14 +419,14 @@
       if (t === e.dpText || !/^[0-9][0-9,]*$/.test(t)) return;
       var total = parseInt(t.replace(/,/g, ''), 10) + add, first = e.dpTotal === undefined;
       e.dpTotal = total;
-      if (!first || calm || !window.IntersectionObserver) return put(e, total);
+      if (!first) return put(e, total);
       put(e, 0);
-      var io = new IntersectionObserver(function (r) {
-        if (!r.some(function (x) { return x.isIntersecting; })) return;
-        io.disconnect();
-        count(e, e.dpTotal);
-      }, { threshold: 0.6 });
-      io.observe(e);
+      var born = Date.now(), timer = setInterval(function () {
+        if (!e.isConnected) return clearInterval(timer);
+        if (!seen(e) || (covered() && Date.now() - born < 15000)) return;
+        clearInterval(timer);
+        setTimeout(function () { count(e, e.dpTotal); }, 250);
+      }, 120);
     });
   }
   function start() {
