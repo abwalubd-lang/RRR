@@ -441,31 +441,6 @@ html.angel-theme body.angel-maintenance-mode {
 .angel-maintenance-mode salla-contacts .s-contacts-item .unicode { display: none; }
 .angel-maintenance-mode salla-contacts .s-contacts-item .s-contacts-icon { margin: 0 !important; }
 
-#angel-product-1643287624, #search-product-1643287624, .product-single .main-content:has(input[name="id"][value="1643287624"]):has(.product-form :invalid) { --dp-from: "تبدأ من 35"; }
-
-#angel-product-1583146061, #search-product-1583146061, .product-single .main-content:has(input[name="id"][value="1583146061"]):has(.product-form :invalid) { --dp-from: "تبدأ من 19.99"; }
-
-#angel-product-1889209009, #search-product-1889209009, .product-single .main-content:has(input[name="id"][value="1889209009"]):has(.product-form :invalid) { --dp-from: "تبدأ من 24.99"; }
-
-#angel-product-1698797510, #search-product-1698797510, .product-single .main-content:has(input[name="id"][value="1698797510"]):has(.product-form :invalid) { --dp-from: "تبدأ من 29.99"; }
-
-#angel-product-427903692, #search-product-427903692, .product-single .main-content:has(input[name="id"][value="427903692"]):has(.product-form :invalid) { --dp-from: "تبدأ من 18.99"; }
-
-#angel-product-114599368, #search-product-114599368, .product-single .main-content:has(input[name="id"][value="114599368"]):has(.product-form :invalid) { --dp-from: "تبدأ من 18.99"; }
-
-#angel-product-1697318433, #search-product-1697318433, .product-single .main-content:has(input[name="id"][value="1697318433"]):has(.product-form :invalid) { --dp-from: "تبدأ من 59.99"; }
-
-#angel-product-1404971082, #search-product-1404971082, .product-single .main-content:has(input[name="id"][value="1404971082"]):has(.product-form :invalid) { --dp-from: "تبدأ من 19.99"; }
-
-#angel-product-2006408934, #search-product-2006408934, .product-single .main-content:has(input[name="id"][value="2006408934"]):has(.product-form :invalid) { --dp-from: "تبدأ من 59.99"; }
-
-#angel-product-1336725033, #search-product-1336725033, .product-single .main-content:has(input[name="id"][value="1336725033"]):has(.product-form :invalid) { --dp-from: "تبدأ من 15.99"; }
-
-#angel-product-1041039985, #search-product-1041039985, .product-single .main-content:has(input[name="id"][value="1041039985"]):has(.product-form :invalid) { --dp-from: "تبدأ من 17.99"; }
-
-#angel-product-592866362, #search-product-592866362, .product-single .main-content:has(input[name="id"][value="592866362"]):has(.product-form :invalid) { --dp-from: "تبدأ من 37.99"; }
-
-#angel-product-382769051, #search-product-382769051, .product-single .main-content:has(input[name="id"][value="382769051"]):has(.product-form :invalid) { --dp-from: "تبدأ من 17.99"; }
 :is(#angel-product-1643287624, #search-product-1643287624,
   #angel-product-1583146061, #search-product-1583146061,
   #angel-product-1889209009, #search-product-1889209009,
@@ -478,20 +453,20 @@ html.angel-theme body.angel-maintenance-mode {
   #angel-product-1336725033, #search-product-1336725033,
   #angel-product-1041039985, #search-product-1041039985,
   #angel-product-592866362, #search-product-592866362,
-  #angel-product-382769051, #search-product-382769051) :is(.s-product-card-price, .s-search-product-card-price-value),
-:is(.product-single .main-content:has(input[name="id"][value="1643287624"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1583146061"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1889209009"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1698797510"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="427903692"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="114599368"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1697318433"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1404971082"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="2006408934"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1336725033"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1041039985"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="592866362"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="382769051"]):has(.product-form :invalid)) .total-price { font-size: 0 !important; white-space: nowrap; }
+  #angel-product-382769051, #search-product-382769051) :is(.s-product-card-price, .s-search-product-card-price-value):not(.dp-price, .dp-seen),
+:is(.product-single:has(input[name="id"][value="1643287624"]) .total-price, .sticky-product-bar:has([product-id="1643287624"]) .total-price,
+  .product-single:has(input[name="id"][value="1583146061"]) .total-price, .sticky-product-bar:has([product-id="1583146061"]) .total-price,
+  .product-single:has(input[name="id"][value="1889209009"]) .total-price, .sticky-product-bar:has([product-id="1889209009"]) .total-price,
+  .product-single:has(input[name="id"][value="1698797510"]) .total-price, .sticky-product-bar:has([product-id="1698797510"]) .total-price,
+  .product-single:has(input[name="id"][value="427903692"]) .total-price, .sticky-product-bar:has([product-id="427903692"]) .total-price,
+  .product-single:has(input[name="id"][value="114599368"]) .total-price, .sticky-product-bar:has([product-id="114599368"]) .total-price,
+  .product-single:has(input[name="id"][value="1697318433"]) .total-price, .sticky-product-bar:has([product-id="1697318433"]) .total-price,
+  .product-single:has(input[name="id"][value="1404971082"]) .total-price, .sticky-product-bar:has([product-id="1404971082"]) .total-price,
+  .product-single:has(input[name="id"][value="2006408934"]) .total-price, .sticky-product-bar:has([product-id="2006408934"]) .total-price,
+  .product-single:has(input[name="id"][value="1336725033"]) .total-price, .sticky-product-bar:has([product-id="1336725033"]) .total-price,
+  .product-single:has(input[name="id"][value="1041039985"]) .total-price, .sticky-product-bar:has([product-id="1041039985"]) .total-price,
+  .product-single:has(input[name="id"][value="592866362"]) .total-price, .sticky-product-bar:has([product-id="592866362"]) .total-price,
+  .product-single:has(input[name="id"][value="382769051"]) .total-price, .sticky-product-bar:has([product-id="382769051"]) .total-price):not(.dp-price, .dp-seen) { font-size: 0 !important; white-space: nowrap; }
 :is(#angel-product-1643287624, #search-product-1643287624,
   #angel-product-1583146061, #search-product-1583146061,
   #angel-product-1889209009, #search-product-1889209009,
@@ -504,21 +479,20 @@ html.angel-theme body.angel-maintenance-mode {
   #angel-product-1336725033, #search-product-1336725033,
   #angel-product-1041039985, #search-product-1041039985,
   #angel-product-592866362, #search-product-592866362,
-  #angel-product-382769051, #search-product-382769051) :is(.s-product-card-price, .s-search-product-card-price-value)::before { content: var(--dp-from) " ر.س"; font-size: 16px; }
-:is(.product-single .main-content:has(input[name="id"][value="1643287624"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1583146061"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1889209009"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1698797510"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="427903692"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="114599368"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1697318433"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1404971082"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="2006408934"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1336725033"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1041039985"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="592866362"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="382769051"]):has(.product-form :invalid)) .total-price::before { content: var(--dp-from) " ر.س"; font-size: 20px; }
-
+  #angel-product-382769051, #search-product-382769051) :is(.s-product-card-price, .s-search-product-card-price-value):not(.dp-price, .dp-seen)::before,
+:is(.product-single:has(input[name="id"][value="1643287624"]) .total-price, .sticky-product-bar:has([product-id="1643287624"]) .total-price,
+  .product-single:has(input[name="id"][value="1583146061"]) .total-price, .sticky-product-bar:has([product-id="1583146061"]) .total-price,
+  .product-single:has(input[name="id"][value="1889209009"]) .total-price, .sticky-product-bar:has([product-id="1889209009"]) .total-price,
+  .product-single:has(input[name="id"][value="1698797510"]) .total-price, .sticky-product-bar:has([product-id="1698797510"]) .total-price,
+  .product-single:has(input[name="id"][value="427903692"]) .total-price, .sticky-product-bar:has([product-id="427903692"]) .total-price,
+  .product-single:has(input[name="id"][value="114599368"]) .total-price, .sticky-product-bar:has([product-id="114599368"]) .total-price,
+  .product-single:has(input[name="id"][value="1697318433"]) .total-price, .sticky-product-bar:has([product-id="1697318433"]) .total-price,
+  .product-single:has(input[name="id"][value="1404971082"]) .total-price, .sticky-product-bar:has([product-id="1404971082"]) .total-price,
+  .product-single:has(input[name="id"][value="2006408934"]) .total-price, .sticky-product-bar:has([product-id="2006408934"]) .total-price,
+  .product-single:has(input[name="id"][value="1336725033"]) .total-price, .sticky-product-bar:has([product-id="1336725033"]) .total-price,
+  .product-single:has(input[name="id"][value="1041039985"]) .total-price, .sticky-product-bar:has([product-id="1041039985"]) .total-price,
+  .product-single:has(input[name="id"][value="592866362"]) .total-price, .sticky-product-bar:has([product-id="592866362"]) .total-price,
+  .product-single:has(input[name="id"][value="382769051"]) .total-price, .sticky-product-bar:has([product-id="382769051"]) .total-price):not(.dp-price, .dp-seen)::before { content: "حسب الباقة"; font-size: 16px; }
 :is(#angel-product-1643287624, #search-product-1643287624,
   #angel-product-1583146061, #search-product-1583146061,
   #angel-product-1889209009, #search-product-1889209009,
@@ -531,72 +505,20 @@ html.angel-theme body.angel-maintenance-mode {
   #angel-product-1336725033, #search-product-1336725033,
   #angel-product-1041039985, #search-product-1041039985,
   #angel-product-592866362, #search-product-592866362,
-  #angel-product-382769051, #search-product-382769051) :is(.s-product-card-price, .s-search-product-card-price-value):has(.sicon-sar)::before,
-:is(.product-single .main-content:has(input[name="id"][value="1643287624"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1583146061"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1889209009"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1698797510"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="427903692"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="114599368"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1697318433"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1404971082"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="2006408934"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1336725033"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1041039985"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="592866362"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="382769051"]):has(.product-form :invalid)) .total-price:has(.sicon-sar)::before { content: var(--dp-from) " "; }
-:is(#angel-product-1643287624, #search-product-1643287624,
-  #angel-product-1583146061, #search-product-1583146061,
-  #angel-product-1889209009, #search-product-1889209009,
-  #angel-product-1698797510, #search-product-1698797510,
-  #angel-product-427903692, #search-product-427903692,
-  #angel-product-114599368, #search-product-114599368,
-  #angel-product-1697318433, #search-product-1697318433,
-  #angel-product-1404971082, #search-product-1404971082,
-  #angel-product-2006408934, #search-product-2006408934,
-  #angel-product-1336725033, #search-product-1336725033,
-  #angel-product-1041039985, #search-product-1041039985,
-  #angel-product-592866362, #search-product-592866362,
-  #angel-product-382769051, #search-product-382769051) :is(.s-product-card-price, .s-search-product-card-price-value) .sicon-sar { font-size: 16px; }
-:is(.product-single .main-content:has(input[name="id"][value="1643287624"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1583146061"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1889209009"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1698797510"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="427903692"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="114599368"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1697318433"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1404971082"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="2006408934"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1336725033"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1041039985"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="592866362"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="382769051"]):has(.product-form :invalid)) .total-price .sicon-sar { font-size: 20px; }
-:is(.product-single .main-content:has(input[name="id"][value="1643287624"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1583146061"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1889209009"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1698797510"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="427903692"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="114599368"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1697318433"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1404971082"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="2006408934"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1336725033"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1041039985"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="592866362"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="382769051"]):has(.product-form :invalid)) > .price .total-price::before,
-:is(.product-single .main-content:has(input[name="id"][value="1643287624"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1583146061"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1889209009"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1698797510"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="427903692"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="114599368"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1697318433"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1404971082"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="2006408934"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1336725033"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="1041039985"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="592866362"]):has(.product-form :invalid),
-  .product-single .main-content:has(input[name="id"][value="382769051"]):has(.product-form :invalid)) > .price .total-price .sicon-sar { font-size: 24px; line-height: 1.4; }
+  #angel-product-382769051, #search-product-382769051) :is(.s-product-card-price, .s-search-product-card-price-value):not(.dp-price, .dp-seen) .sicon-sar,
+:is(.product-single:has(input[name="id"][value="1643287624"]) .total-price, .sticky-product-bar:has([product-id="1643287624"]) .total-price,
+  .product-single:has(input[name="id"][value="1583146061"]) .total-price, .sticky-product-bar:has([product-id="1583146061"]) .total-price,
+  .product-single:has(input[name="id"][value="1889209009"]) .total-price, .sticky-product-bar:has([product-id="1889209009"]) .total-price,
+  .product-single:has(input[name="id"][value="1698797510"]) .total-price, .sticky-product-bar:has([product-id="1698797510"]) .total-price,
+  .product-single:has(input[name="id"][value="427903692"]) .total-price, .sticky-product-bar:has([product-id="427903692"]) .total-price,
+  .product-single:has(input[name="id"][value="114599368"]) .total-price, .sticky-product-bar:has([product-id="114599368"]) .total-price,
+  .product-single:has(input[name="id"][value="1697318433"]) .total-price, .sticky-product-bar:has([product-id="1697318433"]) .total-price,
+  .product-single:has(input[name="id"][value="1404971082"]) .total-price, .sticky-product-bar:has([product-id="1404971082"]) .total-price,
+  .product-single:has(input[name="id"][value="2006408934"]) .total-price, .sticky-product-bar:has([product-id="2006408934"]) .total-price,
+  .product-single:has(input[name="id"][value="1336725033"]) .total-price, .sticky-product-bar:has([product-id="1336725033"]) .total-price,
+  .product-single:has(input[name="id"][value="1041039985"]) .total-price, .sticky-product-bar:has([product-id="1041039985"]) .total-price,
+  .product-single:has(input[name="id"][value="592866362"]) .total-price, .sticky-product-bar:has([product-id="592866362"]) .total-price,
+  .product-single:has(input[name="id"][value="382769051"]) .total-price, .sticky-product-bar:has([product-id="382769051"]) .total-price):not(.dp-price, .dp-seen) .sicon-sar { display: none; }
 
 .index [component-id="1752353900"] .box-img {
   position: relative;
@@ -697,32 +619,6 @@ html .product-single .main-content > .price .before-price { color: #b3b9c4; font
 html.angel-theme .main-categoty a { color: #ff4d4d !important; text-underline-offset: 5px; }
 
 html .product-single [id^="product-"]:has(> .main-content) { position: relative; }
-html .product-single .main-content .product-save {
-  position: absolute;
-  z-index: 3;
-  top: 0;
-  left: 0.5rem;
-  min-width: 2rem;
-  height: auto;
-  padding: 0.25rem;
-  background: #ef4444;
-  color: #ffffff;
-  opacity: 0.9;
-  line-height: 1rem;
-}
-html .product-single .main-content .product-save > span { background: none; border: 0; height: auto; padding: 0; font-size: 12px; font-weight: 700; line-height: 1rem; }
-html .product-single .main-content .product-save > span:first-child { display: none; }
-html .product-single .main-content .product-save { width: 2rem; height: 2rem; padding: 0; display: flex; align-items: center; justify-content: center; }
-html .product-single .main-content .product-save > .money-save { font-size: 0; line-height: 0; }
-html .product-single .main-content .product-save > .money-save > * { display: none; }
-html .product-single .main-content .product-save > .money-save::before { content: "\066A"; display: block; font-size: 18px; font-weight: 700; line-height: 1.5rem; }
-html .s-product-card-discount { width: 2rem; height: 2rem; padding: 0; justify-content: center; }
-html .s-product-card-discount .off-ratio { font-size: 0; line-height: 0; }
-html .s-product-card-discount .off-ratio::before { content: "\066A"; display: block; font-size: 18px; font-weight: 700; line-height: 1.5rem; }
-@media (min-width: 768px) {
-  html .product-single .main-content .product-save { left: auto; right: 0.5rem; }
-  html .product-single .sidebar:has(+ .main-content .product-save) { position: relative; top: 0; }
-}
 
 html.angel-theme .header-inner .navbar-brand img { transform: scale(1.4); }
 
@@ -849,12 +745,12 @@ html.angel-theme .store-footer .copyrights p { margin: 0; }
 
 html header button.currency { display: none !important; }
 html.angel-theme .s-product-card-entry { border-color: #1c222d !important; }
-html.angel-theme .s-product-card-entry .s-product-card-content { padding: 1rem 0.75rem 0.75rem; }
+html.angel-theme .s-product-card-entry .s-product-card-content { padding: 0.5rem; }
 html.angel-theme .s-product-card-entry .s-product-card-content-main { margin: 0; }
-html.angel-theme .s-product-card-entry .s-product-card-content-title { line-height: 1.6; }
-html.angel-theme .s-product-card-entry .s-product-card-content-subtitle { margin-top: 0.125rem; color: #98a0ad; line-height: 1.6; }
-html.angel-theme .s-product-card-entry .s-product-card-content-sub { margin: 0.5rem 0 0.875rem; padding: 0; min-height: 1.75rem; }
-html.angel-theme .s-product-card-entry .s-product-card-price { font-size: 18px; line-height: 1.75rem; }
+html.angel-theme .s-product-card-entry .s-product-card-content-title { line-height: 1.25rem; }
+html.angel-theme .s-product-card-entry .s-product-card-content-subtitle { margin-top: 0; color: #98a0ad; line-height: 1.25rem; }
+html.angel-theme .s-product-card-entry .s-product-card-content-sub { margin: 0.25rem 0 0.375rem; padding: 0; min-height: 1.5rem; }
+html.angel-theme .s-product-card-entry .s-product-card-price { font-size: 17px; line-height: 1.5rem; }
 html.angel-theme .s-product-card-entry .s-product-card-price-before { font-size: 13px; color: #98a0ad; }
 html.angel-theme .s-product-card-entry .s-product-card-content-footer { margin: 0; padding: 0; }
 html.angel-theme .s-product-card-entry .s-product-card-wishlist button {
@@ -865,14 +761,7 @@ html.angel-theme .s-product-card-entry .s-product-card-wishlist button {
 }
 html.angel-theme .s-product-card-entry .s-product-card-wishlist.is-added button,
 html.angel-theme .s-product-card-entry .s-product-card-wishlist.s-product-card-wishlist-added button { color: #ef4444 !important; }
-html.angel-theme .s-product-card-entry .s-product-card-content-sub { align-items: center; height: 1.75rem; }
-html.angel-theme .s-product-card-entry :is(.s-product-card-price, .s-product-card-sale-price) { display: flex; align-items: center; gap: 0.25rem; height: 1.75rem; margin: 0; }
+html.angel-theme .s-product-card-entry .s-product-card-content-sub { align-items: center; height: 1.5rem; }
+html.angel-theme .s-product-card-entry :is(.s-product-card-price, .s-product-card-sale-price) { display: flex; align-items: center; gap: 0.25rem; height: 1.5rem; margin: 0; }
 html.angel-theme .s-product-card-entry .s-product-card-sale-price { gap: 0.5rem; }
-html.angel-theme .index .s-products-slider-card { padding-inline: 0.375rem !important; }
-@media (max-width: 767px) {
-  html.angel-theme .index .s-block:is(.s-block--angel-products, .s-block--slider-with-bg) .s-products-slider-wrapper .swiper { padding-inline: 5px !important; }
-}
-@media (min-width: 768px) {
-  html.angel-theme .s-product-card-entry .s-product-card-price { font-size: 20px; }
-  html.angel-theme .index .s-block--slider-with-bg .s-products-slider-card { width: 25%; }
-}
+html .s-product-card-discount,

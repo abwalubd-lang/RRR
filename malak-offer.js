@@ -225,4 +225,163 @@
     if (form) stop(e, form);
   }, true);
 })();
+;(function () {
+  if (window.__dpPrice) return;
+  window.__dpPrice = 1;
+  var FROM = 'تبدأ من ';
+  var css = document.createElement('style');
+  css.textContent = '.dp-price{font-size:0!important;white-space:nowrap}.dp-price::before{content:var(--dp-price);font-size:var(--dp-size,16px);line-height:inherit}.dp-price .sicon-sar{font-size:var(--dp-size,16px)}';
+  document.head.appendChild(css);
+
+  function rate(c) {
+    var r = (salla.config.get('currencies') || {})[c];
+    return r && +r.amount ? +r.amount : 1;
+  }
+  function code() { return salla.config.get('user.currency_code') || 'SAR'; }
+  function num(s) {
+    var m = String(s).replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/,/g, '').match(/\d+(?:\.\d+)?/);
+    return m ? +m[0] : 0;
+  }
+  function tiny(n, c) { return n <= Math.max(0.0201 * rate(c), 0.0011); }
+  function money(n, c, short) {
+    var f = short && n >= 1000 ? 0 : /^(KWD|BHD|OMR|JOD|TND|LYD|IQD)$/.test(c) ? 3 : 2;
+    n = (+n.toFixed(f)).toLocaleString('en-US', { maximumFractionDigits: f });
+    if (c === 'SAR') return n + ' ';
+    var s = (salla.config.get('currencies') || {})[c];
+    return n + ' ' + ((s && s.symbol) || c).trim();
+  }
+  function paint(el, text, size) {
+    var v = JSON.stringify(text);
+    if (el.style.getPropertyValue('--dp-price') !== v) el.style.setProperty('--dp-price', v);
+    if (size && el.style.getPropertyValue('--dp-size') !== size) el.style.setProperty('--dp-size', size);
+    if (!el.classList.contains('dp-price')) el.classList.add('dp-price');
+  }
+  function wipe(el) { if (el.classList.contains('dp-price')) el.classList.remove('dp-price'); }
+
+  function live(o) { return (o.details || []).filter(function (d) { return !d.is_out; }); }
+  function paid(o) { return live(o).map(function (d) { return +d.additional_price || 0; }); }
+  function parent(o) {
+    var c = o.visibility_condition;
+    if (!c) return null;
+    var id = c.option && c.option.id || c.option_id || c.option;
+    var v = [].concat(c.value && typeof c.value === 'object' && !Array.isArray(c.value) ? c.value.id || c.value.value : c.value).map(String);
+    return { id: String(id), has: function (d) { return (v.indexOf(String(d)) >= 0) !== /^(!=|not|<>)/.test(String(c.operator || '=')); } };
+  }
+  function least(o, options, depth) {
+    var l = live(o);
+    if (!l.length) return 0;
+    return Math.min.apply(null, l.map(function (d) {
+      var n = +d.additional_price || 0;
+      if (depth < 5) options.forEach(function (k) {
+        var q = k.required && parent(k);
+        if (q && q.id === String(o.id) && q.has(d.id)) n += least(k, options, depth + 1);
+      });
+      return n;
+    }));
+  }
+  function lowest(options) {
+    var sum = 0, any = [];
+    options.forEach(function (o) {
+      if (!o.required) return;
+      any = any.concat(paid(o).filter(Boolean));
+      if (!o.visibility_condition) sum += least(o, options, 0);
+    });
+    return sum || (any.length ? Math.min.apply(null, any) : 0);
+  }
+
+  var store = {}, asked = {}, cur = '';
+  function key() { return 'dp_from_3_' + cur; }
+  function load(c) {
+    cur = c; store = {}; asked = {};
+    try {
+      var d = JSON.parse(localStorage.getItem(key()) || '{}');
+      if (d.t && Date.now() - d.t < 864e5) store = d.m || {};
+      if (d.t && Date.now() - d.t < 18e5) for (var i in store) asked[i] = 1;
+    } catch (e) {}
+  }
+  function fetchIds(ids) {
+    ids.forEach(function (id) { asked[id] = 1; });
+    var mine = cur;
+    salla.product.api.fetchOptions(ids).then(function (r) {
+      if (mine !== cur) return;
+      (r.data || []).forEach(function (p) {
+        store[p.id] = tiny(+p.price || 0, mine) ? lowest(p.options || []) : 0;
+      });
+      try { localStorage.setItem(key(), JSON.stringify({ t: Date.now(), m: store })); } catch (e) {}
+      cards();
+    }).catch(function () {});
+  }
+  function cards() {
+    var need = [];
+    document.querySelectorAll('.s-product-card-price,.s-search-product-card-price-value').forEach(function (el) {
+      var box = el.closest('[id*="product-"]');
+      var m = box && box.id.match(/product-(\d+)/);
+      if (!m) return;
+      var id = m[1], raw = el.textContent.trim();
+      if (!raw || !tiny(num(raw), cur)) { wipe(el); return; }
+      if (store[id]) paint(el, FROM + money(store[id], cur, true), store[id] >= 1000 ? '14px' : '15px');
+      else if (store[id] === 0) paint0(el);
+      if (!asked[id] && need.indexOf(id) < 0) need.push(id);
+    });
+    for (var i = 0; i < need.length; i += 10) fetchIds(need.slice(i, i + 10));
+  }
+  function paint0(el) { wipe(el); el.classList.add('dp-seen'); }
+
+  function page() {
+    var root = document.querySelector('.product-single'), box = root && root.querySelector('form.product-form salla-product-options');
+    if (!box) return;
+    if (!box.__dpOptions) {
+      try { box.__dpOptions = typeof box.options === 'object' && box.options ? box.options : JSON.parse(box.getAttribute('options') || box.options || '[]'); } catch (e) { box.__dpOptions = []; }
+    }
+    var options = box.__dpOptions, form = box.closest('form');
+    var prices = [].slice.call(root.querySelectorAll('.total-price')).concat([].slice.call(document.querySelectorAll('.sticky-product-bar .total-price')));
+    if (!prices.length || !options.length) return;
+    var shown = Math.max.apply(null, prices.map(function (e) { return num(e.textContent); })), text = '';
+    if (root.__dpBase === undefined || (tiny(shown, cur) && shown > root.__dpBase)) root.__dpBase = shown;
+    var base = root.__dpBase, low = tiny(base, cur) ? lowest(options) : 0, pack = low > 0;
+    if (!form.checkValidity() || (pack && tiny(shown, cur))) {
+      var map = {}, picked = [], sum = 0, open = false, rest = 0;
+      options.forEach(function (o) { (o.details || []).forEach(function (d) { map[d.id] = { o: o, p: +d.additional_price || 0 }; }); });
+      var done = {};
+      [].forEach.call(box.querySelectorAll('input:checked:not(:disabled),select:not(:disabled)'), function (i) {
+        var d = map[i.value];
+        if (d) { sum += d.p; done[d.o.id] = 1; picked.push(i.value); }
+      });
+      options.forEach(function (o) {
+        var p = paid(o);
+        if (!o.required || done[o.id] || !p.length) return;
+        var q = parent(o);
+        if (q && !picked.some(q.has)) return;
+        var m = q ? Math.min.apply(null, p) : least(o, options, 0);
+        if (m) { rest += m; open = true; }
+      });
+      if (pack && !sum && !rest) { rest = low; open = true; }
+      var q = form.querySelector('input[name="quantity"]') || document.querySelector('.sticky-product-bar input[name="quantity"]');
+      q = Math.max(1, q ? num(q.value) : 1);
+      var total = (open && !sum && pack ? rest : base + sum + rest) * q;
+      if (total && (pack || sum || q > 1)) text = (open ? FROM : '') + money(total, cur);
+    }
+    prices.forEach(function (el) {
+      if (text) paint(el, text, el.closest('.sticky-product-bar') ? '18px' : '24px'); else { wipe(el); el.classList.add('dp-seen'); }
+    });
+  }
+
+  var wait = 0;
+  function run() {
+    wait = 0;
+    try {
+      var c = code();
+      if (c !== cur) load(c);
+      cards(); page();
+    } catch (e) {}
+  }
+  function soon() { if (!wait) wait = setTimeout(run, 60); }
+  function start() {
+    if (!window.salla || !salla.config || !salla.config.get('currencies') || !salla.product) return setTimeout(start, 100);
+    run();
+    new MutationObserver(soon).observe(document.body, { childList: true, subtree: true, characterData: true });
+    ['input', 'change', 'click'].forEach(function (n) { document.addEventListener(n, soon, true); });
+  }
+  start();
+})();
 //
