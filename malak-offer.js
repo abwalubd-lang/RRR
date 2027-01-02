@@ -444,7 +444,7 @@
   var css = '@font-face{font-family:"Dp Num";src:url(' + FONT + ') format("woff2")}' +
     '.dp-seal{order:11;flex:0 0 100%;width:100%;display:flex;justify-content:center}' +
     '.store-footer.dp-sealed .sbc-certificate,.store-footer.dp-sealed .footer-vat{display:none!important}' +
-    '.dp-seal-box{display:flex;align-items:center;gap:11px;max-width:100%;padding:0 12px;border:1px solid #2a303c;border-radius:8px}' +
+    '.dp-seal-box{display:flex;align-items:center;gap:11px;max-width:100%}' +
     '.dp-seal-box a{display:flex;align-items:center;gap:9px;min-height:58px;color:#fff!important;font-size:12.5px;line-height:1.5;font-weight:600;white-space:nowrap}' +
     'html.angel-theme .store-footer.dp-sealed .dp-seal .dp-seal-box a b{font-weight:600!important}' +
     '.dp-seal-box a img{width:auto;height:25px;filter:brightness(0) invert(1)}' +
